@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sulphiker Sayudheen | Portfolio</title>
-  <meta name="description" content="Portfolio website of Sulphiker Sayudheen - Operations Manager, Business Operations, and Data Analytics professional in Berlin." />
+  <meta name="description" content="Sulphiker Sayudheen - Operations Manager using data and AI (Power BI, SQL, Python) in Berlin. Data projects, certificates and contact." />
   <style>
     :root {
       --bg: #0b1020;
@@ -406,8 +406,22 @@
       to { transform: rotate(360deg); }
     }
 
+    .cta.small { margin-top: 18px; gap: 10px; }
+    .cta.small .btn { padding: 10px 16px; font-size: 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .project-feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; }
+    .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.12); }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .cert-list { display: grid; gap: 4px; }
+    .cert { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .cert:last-child { border-bottom: none; }
+    .cert strong { display: block; font-size: 15px; }
+    .cert span { color: var(--muted); font-size: 13px; }
+    .cert a { flex-shrink: 0; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 11px; border-radius: 10px; border: 1px solid rgba(125,211,252,.35); }
+    .cert a:hover { background: rgba(125,211,252,.12); }
+
     @media (max-width: 960px) {
-      .hero, .grid-3, .grid-2, .contact-card {
+      .hero, .grid-3, .grid-2, .contact-card, .project-feature {
         grid-template-columns: 1fr;
       }
       .hero {
@@ -439,6 +453,7 @@
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#education">Certificates</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -451,13 +466,13 @@
         <h1>Hello, I'm <span class="gradient">Sulphiker Sayudheen</span></h1>
         <div class="typing" id="typing"></div>
         <p class="lead">
-          Operations and business management professional with experience in team leadership,
-          workflow optimization, customer service, forecasting, and data-driven decision-making
-          across hospitality, retail, and logistics environments.
+          Operations Manager using data and AI. I lead teams, plan shifts and track KPIs in
+          hospitality and logistics, and I turn that experience into Power BI dashboards and
+          data projects. MBA in Big Data Management.
         </p>
         <div class="cta">
-          <a class="btn primary" href="#contact">Contact Me</a>
-          <a class="btn" href="mailto:sulphikersayudheen@gmail.com">Email</a>
+          <a class="btn primary" href="#projects">See My Projects</a>
+          <a class="btn" href="mailto:sulphiker.s@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/sulphikersayudheen" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
@@ -473,8 +488,8 @@
             <span>Business Administration & Big Data Management</span>
           </div>
           <div class="mini-card">
-            <strong>Operations + Leadership</strong>
-            <span>Service, hospitality, logistics, and business operations</span>
+            <strong>Operations + Data + AI</strong>
+            <span>Power BI, SQL, Python and team leadership</span>
           </div>
         </div>
       </div>
@@ -483,22 +498,23 @@
     <section id="about">
       <h2 class="section-title">About Me</h2>
       <p class="section-sub">
-        I combine hands-on operations experience with business education and analytical thinking.
-        My background includes leading teams, coordinating shifts, improving workflows, ensuring
-        service quality, and supporting operational targets in fast-paced environments.
+        I run daily operations and I use data to make them better. As an Operations Manager I lead
+        teams of 30–40 people, plan shifts and track KPIs like revenue, cost and inventory.
+        Now I'm building my data skills step by step: Power BI, SQL, Python and AI tools.
+        I share my projects openly on GitHub and on my YouTube channel.
       </p>
       <div class="grid-3">
         <div class="card reveal">
           <h3>Leadership</h3>
-          <p class="muted">Experienced in team coordination, shift planning, daily operations, and maintaining performance standards.</p>
+          <p class="muted">Team coordination, shift and staff planning, coaching new staff and keeping service and safety standards high in fast-paced environments.</p>
         </div>
         <div class="card reveal">
-          <h3>Operational Excellence</h3>
-          <p class="muted">Focused on process improvement, quality control, inventory coordination, and efficient resource planning.</p>
+          <h3>Operations + Data</h3>
+          <p class="muted">KPI tracking, forecasting and reporting to find inefficiencies, contributing to a 15% improvement in operational efficiency in my current role.</p>
         </div>
         <div class="card reveal">
-          <h3>Data-Driven Mindset</h3>
-          <p class="muted">Comfortable with Excel, reporting, dashboards, forecasting, and business-oriented decision-making.</p>
+          <h3>AI &amp; Analytics</h3>
+          <p class="muted">Power BI dashboards, SQL, Python and AI-assisted workflows. MBA in Big Data Management, plus ongoing AI training.</p>
         </div>
       </div>
     </section>
@@ -506,34 +522,50 @@
     <section id="experience">
       <h2 class="section-title">Experience</h2>
       <p class="section-sub">
-        Recent experience across management, hospitality, and logistics, with a strong focus on operations, coordination, and service quality.
+        Operations, logistics and hospitality in Germany, plus an earlier career in sales and public service in India.
       </p>
       <div class="card reveal">
         <div class="timeline">
           <div class="timeline-item">
-            <h4>Manager (Betriebsleiter) — Malou Gastro GmbH</h4>
+            <h4>Operations Manager (Betriebsleiter) — Malou Gastro GmbH</h4>
             <div class="meta">Berlin • Aug 2025 – Present</div>
             <ul>
-              <li>Manage daily café operations, team coordination, and shift planning.</li>
-              <li>Handle demand and revenue forecasting for better resource planning.</li>
-              <li>Oversee procurement, supplier coordination, and inventory management.</li>
-              <li>Ensure hygiene, quality, and service standards while improving workflows.</li>
+              <li>Lead and coordinate 30–40 staff across multiple companies; plan staff deployment and schedules.</li>
+              <li>Track and analyze KPIs (revenue, cost, inventory) and contributed to a 15% improvement in operational efficiency.</li>
+              <li>Use budget and demand forecasts to guide resource planning and purchasing.</li>
+              <li>Manage procurement, suppliers, inventory, hygiene and quality standards.</li>
             </ul>
           </div>
           <div class="timeline-item">
-            <h4>Associate — Amazon DBE3</h4>
+            <h4>Associate — Amazon</h4>
             <div class="meta">Berlin • Nov 2024 – Jul 2025</div>
             <ul>
-              <li>Supported high-volume logistics operations including sorting, picking, staging, and dispatch.</li>
-              <li>Worked with team leads to troubleshoot operational issues and improve accuracy.</li>
+              <li>Coordinated picking, sorting and dispatch in a high-volume environment to meet strict delivery targets.</li>
+              <li>Helped supervisors track productivity and error rates, contributing to a 10% efficiency gain.</li>
             </ul>
           </div>
           <div class="timeline-item">
-            <h4>Team Supervisor — 3B Dienstleistung Leipzig GmbH</h4>
+            <h4>Data Science Intern — SkillCraft Technology</h4>
+            <div class="meta">Remote • Nov 2024 – Dec 2024</div>
+            <ul>
+              <li>Hands-on practice with general data workflows: cleaning, analysis and visualization.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h4>Supervisor — 3B Dienstleistung Leipzig GmbH (Park Inn Hotel, Alexanderplatz)</h4>
             <div class="meta">Berlin • Aug 2024 – Nov 2024</div>
             <ul>
-              <li>Supervised teams, monitored task completion, and supported shift coordination.</li>
-              <li>Improved task allocation and maintained quality standards under pressure.</li>
+              <li>Supervised daily operations for a cross-functional team, with briefings and coaching.</li>
+              <li>Planned shifts and workforce using data for better resource use.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h4>Earlier experience — India</h4>
+            <div class="meta">2012 – 2023</div>
+            <ul>
+              <li><strong>Civil Police Officer</strong>, Kerala Police (2017–2023): investigations incl. fraud cases, reporting, record keeping and training sessions.</li>
+              <li><strong>Senior Sales Officer</strong>, QRS Marketing Pvt Ltd (Philips Decorative Luminaires) (2014–2016): built a sales channel from zero to 40+ retail outlets; lighting consultant for premium clients.</li>
+              <li><strong>Sales Advisor</strong>, Concorde Motors (Tata Motors) (2012–2013): customer advice, CRM documentation and sales closing.</li>
             </ul>
           </div>
         </div>
@@ -543,14 +575,14 @@
     <section id="skills">
       <h2 class="section-title">Core Skills</h2>
       <p class="section-sub">
-        A balanced mix of operational leadership, business understanding, and practical execution.
+        Operational leadership combined with a growing data and AI toolkit.
       </p>
-      <div class="grid-2">
+      <div class="grid-3">
         <div class="card reveal">
-          <h3>Operations & Management</h3>
+          <h3>Operations &amp; Management</h3>
           <div class="pill-wrap">
             <span class="pill">Operations Management</span>
-            <span class="pill">Shift Planning</span>
+            <span class="pill">Shift &amp; Staff Planning</span>
             <span class="pill">Team Leadership</span>
             <span class="pill">Process Optimization</span>
             <span class="pill">Quality Control</span>
@@ -560,40 +592,129 @@
           </div>
         </div>
         <div class="card reveal">
-          <h3>Tools & Languages</h3>
+          <h3>Data &amp; AI</h3>
           <div class="pill-wrap">
-            <span class="pill">MS Excel</span>
             <span class="pill">Power BI</span>
-            <span class="pill">SQL Basics</span>
-            <span class="pill">Word</span>
-            <span class="pill">Outlook</span>
-            <span class="pill">English</span>
-            <span class="pill">German</span>
-            <span class="pill">Malayalam</span>
+            <span class="pill">Advanced Excel</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Python (learning)</span>
+            <span class="pill">KPI Dashboards</span>
+            <span class="pill">Reporting</span>
+            <span class="pill">Generative AI</span>
+            <span class="pill">Prompt Engineering</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Tools &amp; Languages</h3>
+          <div class="pill-wrap">
+            <span class="pill">MS Office</span>
+            <span class="pill">MS Teams</span>
+            <span class="pill">SharePoint</span>
+            <span class="pill">GitHub</span>
+            <span class="pill">English C1</span>
+            <span class="pill">German B1</span>
           </div>
         </div>
       </div>
     </section>
 
     <section id="projects">
-      <h2 class="section-title">Projects & Education</h2>
+      <h2 class="section-title">Data Projects</h2>
       <p class="section-sub">
-        Academic work and business-focused projects that strengthened my analytical and reporting skills.
+        Real business problems from operations, solved with data. Each project comes with files on GitHub
+        and a video walkthrough on my YouTube channel.
       </p>
-      <div class="grid-2">
-        <div class="card reveal">
-          <h3>MBA — IU International University</h3>
+      <div class="card reveal project-feature">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/vYlWw1bHjkc" title="Power BI Shift-Staffing Dashboard – video walkthrough" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div>
+          <span class="tag">Featured project • Power BI</span>
+          <h3>Shift-Staffing Dashboard</h3>
           <p class="muted">
-            Business Administration & Big Data Management with focus on operations,
-            strategy, leadership, and data-driven decision-making.
+            Which shifts are understaffed, and why? As a shift leader I had this problem every week.
+            I built this dashboard on 1,092 shifts across 4 departments (3 months), using Power Query
+            and DAX. It found a staffing rate of 86%, 500 understaffed shifts and the Friday night shift
+            as the weakest slot. All data is realistic sample data, not employer data.
+          </p>
+          <div class="pill-wrap">
+            <span class="pill">Power BI</span>
+            <span class="pill">Power Query</span>
+            <span class="pill">DAX</span>
+            <span class="pill">KPI Cards &amp; Heatmap</span>
+            <span class="pill">Workforce Planning</span>
+          </div>
+          <div class="cta small">
+            <a class="btn primary" href="https://www.youtube.com/watch?v=vYlWw1bHjkc" target="_blank" rel="noreferrer">Watch on YouTube</a>
+            <a class="btn" href="https://github.com/sulphikersayudheen/Power-BI/tree/main/Shift-Staffing-Dashboard" target="_blank" rel="noreferrer">Project files on GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card reveal">
+          <span class="tag">Machine learning • MBA thesis</span>
+          <h3>Customer Sentiment Analysis for Retail Sales</h3>
+          <p class="muted">
+            Machine learning models that classify social media customer sentiment, used to find
+            ways to improve retail sales performance.
           </p>
         </div>
         <div class="card reveal">
-          <h3>Analytics Projects</h3>
+          <span class="tag">YouTube channel</span>
+          <h3>Shift to Data</h3>
           <p class="muted">
-            Built business dashboards in Power BI and completed a sentiment analysis
-            project using machine learning models to support retail sales insights.
+            My channel about moving from operations into data while working full-time.
+            I build the projects step by step and explain them in simple English, with German subtitles.
           </p>
+          <div class="cta small">
+            <a class="btn" href="https://www.youtube.com/@ShiftToData" target="_blank" rel="noreferrer">Visit channel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education &amp; Certificates</h2>
+      <p class="section-sub">
+        Click "View certificate" to open the document.
+      </p>
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3>Education</h3>
+          <div class="cert-list">
+            <div class="cert">
+              <div><strong>MBA International Business Administration &amp; Big Data Management</strong><span>IU International University, Berlin • 2023 – 2025</span></div>
+              <a href="https://drive.google.com/file/d/1o3NlZasFoyuca0-4zV-6f1xpteaLNlVW/view?usp=sharing" target="_blank" rel="noreferrer">View certificate</a>
+            </div>
+            <div class="cert">
+              <div><strong>MBA Dual Degree, awarded with Distinction</strong><span>London South Bank University (LSBU), UK • 2023 – 2026</span></div>
+              <a href="https://drive.google.com/file/d/1Xd3KjcQ0wOYYiPNtTlwY3xSFrrnJk2AH/view?usp=sharing" target="_blank" rel="noreferrer">View certificate</a>
+            </div>
+            <div class="cert">
+              <div><strong>Bachelor of Commerce with Computer Applications</strong><span>University of Kerala, India • 2009 – 2013</span></div>
+              <a href="https://drive.google.com/file/d/1ipOABAH-io0R30mepbtGvke64ZNzzCR5/view?usp=sharing" target="_blank" rel="noreferrer">View certificate</a>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Further Training &amp; Language</h3>
+          <div class="cert-list">
+            <div class="cert">
+              <div><strong>AI Career Accelerator Program</strong><span>Be10x • 2026 (ongoing) – Python, SQL, AI agents, AI dashboards</span></div>
+            </div>
+            <div class="cert">
+              <div><strong>Python Using AI Workshop</strong><span>AI For Techies • 2026</span></div>
+              <a href="https://drive.google.com/file/d/1I-B3NeW1GFT2tZ4JqLQ7TvGfgPhZz4Ss/view?usp=sharing" target="_blank" rel="noreferrer">View certificate</a>
+            </div>
+            <div class="cert">
+              <div><strong>AI Workshop &amp; Tools</strong><span>Be10x • 2026</span></div>
+              <a href="https://drive.google.com/file/d/1bRwTL6aq42N5qdh2nTQ_f4cvvsPAgvNZ/view?usp=sharing" target="_blank" rel="noreferrer">View certificate</a>
+            </div>
+            <div class="cert">
+              <div><strong>German B1 – Integration Course</strong><span>VHS City West Berlin • now learning towards B2</span></div>
+              <a href="https://drive.google.com/file/d/1mpbq--rOpM0En6phHOoE9xsCSf3TJprs/view?usp=sharing" target="_blank" rel="noreferrer">View certificate</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -601,31 +722,33 @@
     <section id="contact">
       <h2 class="section-title">Contact</h2>
       <p class="section-sub">
-        Interested in operations, business support, logistics, hospitality, or management opportunities in Germany.
+        Open to roles where operations meet data: Operations Analyst, BI / Data Analyst, Operations Coordinator and Shift or Team Lead roles in Germany.
       </p>
       <div class="contact-card">
         <div class="card reveal">
           <h3>Let's Connect</h3>
           <div class="contact-list">
-            <a href="mailto:sulphikersayudheen@gmail.com">sulphikersayudheen@gmail.com</a>
-            <a href="tel:+4917631575750">+49 17631575750</a>
+            <a href="mailto:sulphiker.s@gmail.com">sulphiker.s@gmail.com</a>
+            <a href="tel:+4917631575750">+49 176 31575750</a>
             <a href="https://www.linkedin.com/in/sulphikersayudheen" target="_blank" rel="noreferrer">LinkedIn Profile</a>
             <a href="https://github.com/sulphikersayudheen" target="_blank" rel="noreferrer">GitHub Profile</a>
-            <div>Berlin, Germany</div>
+            <a href="https://www.youtube.com/@ShiftToData" target="_blank" rel="noreferrer">YouTube – Shift to Data</a>
+            <div>Berlin, Germany • open to relocation</div>
           </div>
         </div>
         <div class="card reveal">
           <h3>Quick Profile</h3>
           <p class="muted">
-            Open to full-time opportunities. Strong fit for roles in operations, team supervision,
-            customer experience, business support, and process improvement.
+            Operations manager using data and AI. Open to full-time, long-term roles
+            in Berlin or anywhere in Germany.
           </p>
           <div class="pill-wrap">
             <span class="pill">Full-time</span>
             <span class="pill">Berlin</span>
             <span class="pill">Germany-wide</span>
             <span class="pill">Operations</span>
-            <span class="pill">Management</span>
+            <span class="pill">Data &amp; BI</span>
+            <span class="pill">AI</span>
           </div>
         </div>
       </div>
@@ -639,8 +762,8 @@
   <script>
     const roles = [
       "Operations Manager",
-      "Business Operations Professional",
-      "Team Leader",
+      "Power BI Dashboards",
+      "Operations + Data + AI",
       "Data-Driven Problem Solver"
     ];
 
