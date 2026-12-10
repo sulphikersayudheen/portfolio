@@ -420,6 +420,10 @@
     .cert a { flex-shrink: 0; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 11px; border-radius: 10px; border: 1px solid rgba(125,211,252,.35); }
     .cert a:hover { background: rgba(125,211,252,.12); }
 
+    #intro-video { scroll-margin-top: 90px; }
+    .intro-video { padding: 14px; }
+    .intro-video video { width: 100%; display: block; aspect-ratio: 16 / 9; border-radius: 16px; background: #0b1020; }
+
     @media (max-width: 960px) {
       .hero, .grid-3, .grid-2, .contact-card, .project-feature {
         grid-template-columns: 1fr;
@@ -449,6 +453,7 @@
     <div class="nav-inner">
       <div class="brand">Sulphiker<span>.</span></div>
       <div class="nav-links">
+        <a href="#intro-video">Video</a>
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
@@ -471,7 +476,8 @@
           data projects. MBA in Big Data Management.
         </p>
         <div class="cta">
-          <a class="btn primary" href="#projects">See My Projects</a>
+          <a class="btn primary" href="#intro-video">&#9654; Watch My Intro</a>
+          <a class="btn" href="#projects">See My Projects</a>
           <a class="btn" href="mailto:sulphiker.s@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/sulphikersayudheen" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
@@ -492,6 +498,16 @@
             <span>Power BI, SQL, Python and team leadership</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="intro-video">
+      <h2 class="section-title">Meet Me in 40 Seconds</h2>
+      <p class="section-sub">A short video introduction in German: who I am, my experience, my education and my data skills.</p>
+      <div class="card reveal intro-video">
+        <video controls playsinline preload="metadata" poster="video/intro-poster.jpg" aria-label="Video introduction of Sulphiker Sayudheen (German)">
+          <source src="video/intro.mp4" type="video/mp4" />
+        </video>
       </div>
     </section>
 
