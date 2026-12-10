@@ -2,24 +2,218 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sulphiker Sayudheen</title>
+<meta name="description" content="Sulphiker Sayudheen – Operations + Data + AI. Video introduction, portfolio, LinkedIn and YouTube.">
+<meta property="og:title" content="Sulphiker Sayudheen – Video-Vorstellung | Operations + Data + KI">
+<meta property="og:image" content="https://sulphikersayudheen.github.io/portfolio/video/intro-poster.jpg">
+<meta property="og:url" content="https://sulphikersayudheen.github.io/portfolio/links.html">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(160deg,#35588a 0%,#6b94c1 45%,#eaf3fc 100%);color:#fff}
-.card{width:100%;max-width:380px;text-align:center}
-h1{font-family:Georgia,"Playfair Display",serif;font-weight:600;font-size:34px;line-height:1.15;margin:0 0 6px;text-shadow:0 2px 4px rgba(10,25,60,.45)}
-p{margin:0 0 32px;font-size:15px;letter-spacing:.04em;opacity:.95;text-shadow:0 1px 2px rgba(10,25,60,.4)}
-a.btn{display:block;padding:16px 20px;margin:0 0 14px;border-radius:12px;background:linear-gradient(145deg,#fff,#e3ebf5);color:#1d3557;text-decoration:none;font-size:17px;font-weight:600;box-shadow:0 8px 18px rgba(30,60,110,.35),inset 0 2px 0 #fff}
-a.btn:active{transform:translateY(1px)}
-video{width:100%;display:block;aspect-ratio:16/9;border-radius:12px;margin:0 0 10px;box-shadow:0 10px 24px rgba(10,25,60,.45);background:#0b1020}
-.vcap{margin:0 0 26px;font-size:13px;opacity:.9}
-a.btn small{display:block;font-weight:400;font-size:13px;color:#4a6285;margin-top:2px}
+html,body{overflow-x:hidden}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 20px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#050c1c;color:#eaf2ff}
+
+    /* ===== Elegant dark-blue scene (lighting + graphics) ===== */
+    :root {
+      --bg: #050c1c;
+      --card: rgba(22, 44, 88, 0.22);
+      --card-border: rgba(148, 197, 255, 0.14);
+      --text: #eaf2ff;
+      --muted: #a9bad8;
+      --accent: #7dd3fc;
+      --accent-2: #a5b4fc;
+      --glow: rgba(56, 189, 248, 0.28);
+      --shadow: 0 24px 60px rgba(0, 6, 20, 0.55);
+    }
+    body { background: #050c1c; }
+    .noise, .orb, .orb2, .orb3 { display: none; }
+
+    .scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .scene .sky {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(1200px 700px at 72% -12%, rgba(37, 99, 235, .34), transparent 60%),
+        radial-gradient(900px 620px at -5% 28%, rgba(14, 116, 144, .24), transparent 62%),
+        radial-gradient(1100px 720px at 50% 115%, rgba(30, 64, 175, .30), transparent 62%),
+        linear-gradient(180deg, #030916 0%, #06142e 42%, #0a1c3f 74%, #040b1b 100%);
+    }
+    .scene .grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 197, 255, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 197, 255, .055) 1px, transparent 1px);
+      background-size: 72px 72px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 28%, #000 25%, transparent 78%);
+      mask-image: radial-gradient(ellipse 85% 60% at 50% 28%, #000 25%, transparent 78%);
+    }
+    .scene .beam {
+      position: absolute; top: -35vh; width: 34vw; min-width: 260px; height: 170vh;
+      background: linear-gradient(180deg, rgba(125, 211, 252, .22), rgba(125, 211, 252, .06) 40%, transparent 72%);
+      filter: blur(34px); transform-origin: 50% 0; mix-blend-mode: screen;
+      animation: beamSway 16s ease-in-out infinite, beamPulse 8s ease-in-out infinite;
+    }
+    .scene .b1 { left: 6%;  --r: 22deg; }
+    .scene .b2 { left: 42%; --r: -8deg; width: 22vw; animation-delay: -5s, -3s; opacity: .7; }
+    .scene .b3 { left: 74%; --r: -26deg; animation-delay: -9s, -6s; }
+    .scene .glow { position: absolute; border-radius: 50%; filter: blur(90px); animation: breathe 10s ease-in-out infinite; }
+    .scene .g1 { width: 520px; height: 520px; left: -140px; top: 18%; background: rgba(56, 189, 248, .20); }
+    .scene .g2 { width: 600px; height: 600px; right: -180px; top: 46%; background: rgba(99, 102, 241, .18); animation-delay: -4s; }
+    .scene .g3 { width: 460px; height: 460px; left: 35%; bottom: -220px; background: rgba(37, 99, 235, .22); animation-delay: -7s; }
+    .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .scene .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(2, 6, 16, .78) 100%); }
+
+    @keyframes beamSway { 0%, 100% { transform: rotate(calc(var(--r) - 5deg)); } 50% { transform: rotate(calc(var(--r) + 5deg)); } }
+    @keyframes beamPulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+    @keyframes breathe { 0%, 100% { opacity: .45; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+
+        @media (prefers-reduced-motion: reduce) { .scene .beam, .scene .glow { animation: none; } }
+
+.wrap{width:100%;max-width:440px;text-align:center;position:relative}
+.head{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+h1{font-family:Georgia,"Playfair Display",serif;font-weight:600;font-size:36px;line-height:1.12;margin:0 0 8px;
+  background:linear-gradient(90deg,#fff 10%,#c7d2fe 40%,#7dd3fc 75%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(56,189,248,.25))}
+.tagline{margin:0 0 4px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc}
+.sub{margin:0 0 24px;font-size:15px;color:#a9bad8}
+.vid{position:relative;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s ease,box-shadow .6s ease;border-radius:16px;
+  box-shadow:0 18px 40px rgba(0,6,20,.6),0 0 0 1px rgba(148,197,255,.16)}
+.vid video{width:100%;display:block;aspect-ratio:16/9;border-radius:16px;background:#071226}
+.vcap{margin:12px 0 26px;font-size:13px;color:#a9bad8;transition:opacity .5s ease}
+.links{display:grid;gap:14px}
+.lbtn{position:relative;display:block;padding:17px 20px;border-radius:14px;text-decoration:none;color:#eaf2ff;font-size:17px;font-weight:650;
+  background:linear-gradient(180deg,rgba(36,70,130,.45),rgba(12,26,56,.55));border:1px solid rgba(148,197,255,.22);
+  box-shadow:0 12px 28px rgba(0,6,20,.5),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .75s cubic-bezier(.2,.8,.2,1) var(--d,0s),opacity .6s ease var(--d,0s),box-shadow .4s ease,border-color .4s ease,background .4s ease;overflow:hidden}
+.lbtn small{display:block;font-weight:400;font-size:13px;color:#a9bad8;margin-top:3px}
+.lbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s ease}
+.lbtn:hover{border-color:rgba(125,211,252,.5);box-shadow:0 14px 32px rgba(0,6,20,.55),0 0 30px rgba(56,189,248,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.lbtn:hover::after{transform:translateX(120%)}
+.back{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);opacity:0;pointer-events:none;padding:11px 18px;border-radius:999px;
+  border:1px solid rgba(125,211,252,.45);background:rgba(8,18,40,.75);color:#eaf2ff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;
+  backdrop-filter:blur(8px);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease;box-shadow:0 0 24px rgba(56,189,248,.25)}
+
+/* --- video focus: links glide away, video comes forward --- */
+body.video-focus .head{transform:translateY(-14px);opacity:.55}
+body.video-focus .vid{transform:scale(1.08);box-shadow:0 24px 60px rgba(0,6,20,.7),0 0 0 1px rgba(125,211,252,.45),0 0 60px rgba(56,189,248,.35)}
+body.video-focus .vcap{opacity:0}
+body.video-focus .l1{--d:0s;transform:translateX(-130vw) rotate(-10deg);opacity:0}
+body.video-focus .l2{--d:.08s;transform:translateY(70vh) scale(.6);opacity:0}
+body.video-focus .l3{--d:.16s;transform:translateX(130vw) rotate(10deg);opacity:0}
+body.video-focus .back{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+
+/* --- link chosen: others fly out, chosen comes to the front and glows --- */
+body.leaving .head,body.leaving .vid,body.leaving .vcap{transform:translateY(-60px) scale(.94);opacity:0}
+.lbtn.fly-l{transform:translateX(-130vw) rotate(-12deg);opacity:0}
+.lbtn.fly-r{transform:translateX(130vw) rotate(12deg);opacity:0}
+.lbtn.fly-d{transform:translateY(80vh) scale(.5);opacity:0}
+.lbtn.chosen{--d:0s;z-index:5;transform:translateY(var(--dy,0)) scale(1.14);border-color:rgba(125,211,252,.85);
+  background:linear-gradient(180deg,rgba(56,120,210,.65),rgba(18,44,96,.75));
+  box-shadow:0 20px 50px rgba(0,6,20,.7),0 0 0 4px rgba(125,211,252,.18),0 0 70px rgba(56,189,248,.55)}
+.lbtn.chosen::after{transform:translateX(120%);transition-delay:.35s}
+.lbtn.chosen::before{content:"";position:absolute;inset:-2px;border-radius:16px;border:2px solid rgba(125,211,252,.8);animation:ring 1s ease-out .3s forwards;opacity:0}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@media (max-width:480px){.lbtn.chosen{transform:translateY(var(--dy,0)) scale(1.05)}body.video-focus .vid{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.lbtn,.vid,.head{transition:none}}
 </style></head><body>
-<main class="card">
-<h1>Sulphiker<br>Sayudheen</h1>
-<p>Connect with me</p>
-<video controls playsinline preload="metadata" poster="video/intro-poster.jpg" aria-label="Video introduction (German)"><source src="video/intro-v2.mp4" type="video/mp4"></video>
-<p class="vcap">&#9654; Kurz vorgestellt &ndash; 1 Minute</p>
-<a class="btn" href="https://sulphikersayudheen.github.io/portfolio/">Portfolio<small>Projects and certificates</small></a>
-<a class="btn" href="https://www.linkedin.com/in/sulphikersayudheen">LinkedIn<small>Professional profile</small></a>
-<a class="btn" href="https://www.youtube.com/@ShiftToData">YouTube<small>Data projects explained</small></a>
-</main></body></html>
+<div class="scene" aria-hidden="true">
+  <div class="sky"></div><div class="grid-lines"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+  <canvas id="net"></canvas><div class="vignette"></div>
+</div>
+<main class="wrap">
+  <div class="head">
+    <h1>Sulphiker Sayudheen</h1>
+    <p class="tagline">Operations + Data + AI</p>
+    <p class="sub">Connect with me</p>
+  </div>
+  <div class="vid">
+    <video id="intro" controls playsinline preload="metadata" poster="video/intro-poster.jpg" aria-label="Video introduction (German, English subtitles)"><source src="video/intro-v2.mp4" type="video/mp4"></video>
+  </div>
+  <p class="vcap">&#9654; Kurz vorgestellt &ndash; 1 Minute &middot; English subtitles</p>
+  <nav class="links">
+    <a class="lbtn l1" href="https://sulphikersayudheen.github.io/portfolio/">Portfolio<small>Projects and certificates</small></a>
+    <a class="lbtn l2" href="https://www.linkedin.com/in/sulphikersayudheen">LinkedIn<small>Professional profile</small></a>
+    <a class="lbtn l3" href="https://www.youtube.com/@ShiftToData">YouTube<small>Data projects explained</small></a>
+  </nav>
+</main>
+<button class="back" id="back" type="button">&#8595; Show links</button>
+<script>
+(function(){
+  const body=document.body, v=document.getElementById('intro'), back=document.getElementById('back');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const focusOn=()=>body.classList.add('video-focus'), focusOff=()=>body.classList.remove('video-focus');
+  v.addEventListener('play',focusOn); v.addEventListener('pause',focusOff); v.addEventListener('ended',focusOff);
+  back.addEventListener('click',()=>{ v.pause(); focusOff(); });
+
+  const btns=[...document.querySelectorAll('.lbtn')];
+  btns.forEach((b,i)=>b.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+    e.preventDefault();
+    if(body.classList.contains('leaving')) return;
+    const href=b.href;
+    if(reduce){ location.href=href; return; }
+    v.pause(); focusOff();
+    const r=b.getBoundingClientRect();
+    b.style.setProperty('--dy',(window.innerHeight/2-(r.top+r.height/2))+'px');
+    body.classList.add('leaving'); b.classList.add('chosen');
+    const others=btns.filter(x=>x!==b), dirs=['fly-l','fly-r','fly-d'];
+    others.forEach((o,k)=>{ o.style.setProperty('--d',(k*0.07)+'s'); o.classList.add(k===0?(i===0?'fly-d':'fly-l'):(i===2?'fly-d':'fly-r')); });
+    setTimeout(()=>{ location.href=href; },1050);
+  }));
+  window.addEventListener('pageshow',e=>{ if(e.persisted){ body.classList.remove('leaving','video-focus');
+    btns.forEach(b=>{ b.classList.remove('chosen','fly-l','fly-r','fly-d'); b.style.removeProperty('--dy'); b.style.removeProperty('--d'); }); }});
+})();
+</script>
+  <script>
+  /* data-network graphic: slow nodes that twinkle (dim/bright) and connect */
+  (function () {
+    const c = document.getElementById('net'); if (!c) return;
+    const ctx = c.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, dpr, nodes = [], raf;
+    function init() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(70, Math.max(26, w * h / 22000)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
+        r: Math.random() * 1.6 + .6, p: Math.random() * Math.PI * 2, s: .6 + Math.random() * 1.4
+      }));
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      const maxD = 150;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+          if (d < maxD) {
+            ctx.strokeStyle = 'rgba(125,211,252,' + (0.13 * (1 - d / maxD)).toFixed(3) + ')';
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      for (const n of nodes) {
+        const tw = .35 + .65 * (0.5 + 0.5 * Math.sin(t / 1000 * n.s + n.p));
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(125,211,252,' + (0.07 * tw).toFixed(3) + ')'; ctx.fill();
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(214,236,255,' + (0.85 * tw).toFixed(3) + ')'; ctx.fill();
+        if (!reduce) {
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < -10) n.x = w + 10; if (n.x > w + 10) n.x = -10;
+          if (n.y < -10) n.y = h + 10; if (n.y > h + 10) n.y = -10;
+        }
+      }
+      if (!reduce) raf = requestAnimationFrame(draw);
+    }
+    init(); draw(0);
+    window.addEventListener('resize', () => { cancelAnimationFrame(raf); init(); draw(performance.now()); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf); else if (!reduce) raf = requestAnimationFrame(draw);
+    });
+  })();
+  </script>
+
+</body></html>
