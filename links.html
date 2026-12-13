@@ -119,6 +119,15 @@ body.leaving .vidbox{transform:translateX(110vw) rotate(8deg);opacity:0}
 .lbtn.chosen::before{content:"";position:absolute;inset:-2px;border-radius:18px;border:2px solid rgba(125,211,252,.85);animation:ring 1s ease-out .3s forwards;opacity:0}
 @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
 
+/* what I do */
+.info{max-width:1120px;margin:34px auto 0}
+.info ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.info li{padding:18px 20px;border-radius:16px;background:rgba(22,44,88,.32);border:1px solid rgba(148,197,255,.18);font-size:14px;line-height:1.55;color:#a9bad8}
+.info h2{margin:0 0 6px;font-size:16px;color:#eaf2ff}
+.info p{margin:16px 0 0;text-align:center;font-size:14px;color:#7dd3fc}
+body.video-focus .info,body.leaving .info{opacity:0;transform:translateY(40px)}
+@media (max-width:980px){.info{max-width:460px;margin-top:22px}.info ul{grid-template-columns:1fr;gap:12px}}
+
 /* tablets & phones: stack */
 @media (max-width:980px){
   body{align-items:flex-start;padding:26px 18px}
@@ -156,6 +165,14 @@ body.leaving .vidbox{transform:translateX(110vw) rotate(8deg);opacity:0}
       </div>
       <p class="vcap ease">&#9654; Kurz vorgestellt &ndash; 1 Minute &middot; English subtitles</p>
     </div>
+  </section>
+  <section class="info ease" aria-label="What I do">
+    <ul>
+      <li><h2>Operations</h2>Leading teams of 30&ndash;40 people, shift planning and KPI tracking. MBA in Big Data Management.</li>
+      <li><h2>Data Automation</h2>Cleaning and preparing data with Power Query, building AI-assisted workflows and learning Python.</li>
+      <li><h2>Data &amp; AI</h2>Power BI dashboards with DAX, SQL and reporting that supports daily decisions.</li>
+    </ul>
+    <p>Open to Operations Analyst, BI / Data Analyst and Team Lead roles in Germany.</p>
   </section>
 </main>
 <button class="back" id="back" type="button">&#8592; Show links</button>
