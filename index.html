@@ -416,6 +416,11 @@
       to { transform: rotate(360deg); }
     }
 
+    .kw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .kw { padding: 18px; }
+    .card.kw h3 { font-size: 17px; color: var(--accent); }
+    .kw p { margin: 0; font-size: 14px; }
+    mark { background: none; color: #fff; font-weight: 700; }
     .cta.small { margin-top: 18px; gap: 10px; }
     .cta.small .btn { padding: 10px 16px; font-size: 14px; }
     .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
@@ -540,6 +545,7 @@
       <div class="brand">Sulphiker<span>.</span></div>
       <div class="nav-links">
         <a href="#intro-video">Video</a>
+        <a href="#strengths">Strengths</a>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
@@ -557,9 +563,10 @@
         <h1>Hello, I'm <span class="gradient">Sulphiker Sayudheen</span></h1>
         <div class="typing" id="typing"></div>
         <p class="lead">
-          Operations Manager using data, AI and automation. I lead teams, plan shifts and track KPIs in
-          hospitality and logistics, and I turn that experience into Power BI dashboards,
-          data automation and data projects. MBA in Big Data Management.
+          Operations Manager using data, AI and automation. I bring <mark>team leadership</mark>,
+          <mark>shift planning</mark>, <mark>KPI tracking</mark> and <mark>process improvement</mark> from
+          hospitality and logistics, and turn that experience into Power BI dashboards and
+          <mark>data analysis</mark> projects. MBA in Big Data Management.
         </p>
         <div class="cta">
           <a class="btn primary" href="#intro-video">&#9654; Watch My Intro</a>
@@ -584,6 +591,23 @@
             <span>Power BI, SQL, Python and team leadership</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="strengths">
+      <h2 class="section-title">Key Strengths</h2>
+      <p class="section-sub">What operations and data roles ask for most, and where I have done it.</p>
+      <div class="kw-grid">
+        <div class="card reveal kw"><h3>Cross-functional Collaboration</h3><p class="muted">Coordinated upstream and downstream teams at Amazon and led a cross-functional team at Park Inn.</p></div>
+        <div class="card reveal kw"><h3>MS Office &amp; Excel</h3><p class="muted">Advanced Excel, plus Word, Outlook, Teams and SharePoint.</p></div>
+        <div class="card reveal kw"><h3>Process Improvement</h3><p class="muted">Contributed to a 15% gain in operational efficiency at Malou Gastro.</p></div>
+        <div class="card reveal kw"><h3>Stakeholder Communication</h3><p class="muted">Link between internal teams and suppliers to keep daily operations on track.</p></div>
+        <div class="card reveal kw"><h3>KPI Tracking</h3><p class="muted">Revenue, cost and inventory KPIs, plus Power BI KPI dashboards.</p></div>
+        <div class="card reveal kw"><h3>Data Analysis</h3><p class="muted">MBA in Big Data Management, Power BI with DAX, SQL, Python (learning).</p></div>
+        <div class="card reveal kw"><h3>Logistics &amp; Supply Chain</h3><p class="muted">High-volume picking, sorting and dispatch at Amazon; inventory and purchasing.</p></div>
+        <div class="card reveal kw"><h3>Safety &amp; Quality</h3><p class="muted">Amazon safety standards; hygiene and quality standards as Operations Manager.</p></div>
+        <div class="card reveal kw"><h3>Team Leadership</h3><p class="muted">Leading and coordinating 30&ndash;40 staff across multiple companies.</p></div>
+        <div class="card reveal kw"><h3>Resource &amp; Shift Planning</h3><p class="muted">Staff deployment and schedules, guided by budget and demand forecasts.</p></div>
       </div>
     </section>
 
@@ -692,12 +716,17 @@
             <span class="pill">Quality Control</span>
             <span class="pill">Inventory Management</span>
             <span class="pill">Supplier Coordination</span>
+            <span class="pill">Stakeholder Communication</span>
+            <span class="pill">Cross-functional Collaboration</span>
+            <span class="pill">Logistics &amp; Supply Chain</span>
+            <span class="pill">Workplace Safety</span>
             <span class="pill">Forecasting</span>
           </div>
         </div>
         <div class="card reveal">
           <h3>Data &amp; AI</h3>
           <div class="pill-wrap">
+            <span class="pill">Data Analysis</span>
             <span class="pill">Power BI</span>
             <span class="pill">Advanced Excel</span>
             <span class="pill">SQL</span>
