@@ -249,14 +249,14 @@
     }
 
     .stats {
-      position: absolute;
+      position: relative;
       z-index: 2;
-      right: 18px;
-      bottom: 18px;
       display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      width: min(230px, 52%);
+      margin-top: 14px;
     }
+    .stats .mini-card:last-child { grid-column: 1 / -1; }
     .mini-card {
       padding: 13px 14px;
       border-radius: 16px;
@@ -447,11 +447,7 @@
         min-height: auto;
         padding-top: 16px;
       }
-      .stats {
-        position: static;
-        width: 100%;
-        margin-top: 14px;
-      }
+      .stats { grid-template-columns: 1fr; }
       .nav-links {
         display: none;
       }
@@ -584,7 +580,11 @@
         <div class="stats">
           <div class="mini-card">
             <strong>MBA</strong>
-            <span>Business Administration & Big Data Management</span>
+            <span>Business Administration &amp; Big Data Management<br>IU International University of Applied Sciences, Berlin, Germany</span>
+          </div>
+          <div class="mini-card">
+            <strong>MBA &middot; Dual Degree</strong>
+            <span>Master of Business Administration, with Distinction<br>London South Bank University, UK</span>
           </div>
           <div class="mini-card">
             <strong>Operations + Data + AI + Automation</strong>
