@@ -102,6 +102,11 @@
     dialog h3 { margin: 0 0 10px; color: var(--navy); font-size: 1rem; overflow-wrap: anywhere; }
     dialog pre { white-space: pre-wrap; font: inherit; font-size: .88rem; margin: 0 0 14px; max-height: 60vh; overflow-y: auto; }
     footer a { color: var(--blue); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .topbar a { color: #fff; font-size: .9rem; font-weight: 600; text-decoration: none; } .topbar a:hover { text-decoration: underline; }
+    .lang { display: flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.12); }
+    .lang button { min-height: 32px; padding: 0 13px; border-radius: 999px; background: none; color: #d7e4f2; font-size: .84rem; }
+    .lang [aria-pressed=true] { background: #fff; color: var(--navy); }
     .hidden { display: none !important; }
     footer { color: var(--muted); text-align: center; font-size: .78rem; padding: 0 16px 25px; }
     @media (max-width: 760px) {
@@ -128,6 +133,7 @@
 <body>
   <header>
     <div class="header-inner">
+      <div class="topbar"><a data-home="../index.html" href="../index.html">← Portfolio</a><div class="lang" role="group" aria-label="Language / Sprache"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="de" lang="de">Deutsch</button></div></div>
       <div class="eyebrow">Recruitment workspace</div>
       <h1>AI Hiring Assistant</h1>
       <p>One job ad can bring in hundreds of applications. This assistant helps recruiters save time on the first check: it compares resumes with the job, shows the evidence and suggests a shortlist. A person always decides.</p>
@@ -221,7 +227,7 @@
     </section>
   </main>
   <footer>Review the original resume and verify all claims before making any hiring decision.<br>
-    Built by Sulphiker Sayudheen · <a href="https://sulphikersayudheen.github.io/portfolio/links.html" target="_blank" rel="noopener">Profile</a></footer>
+    Built by Sulphiker Sayudheen · <a data-home="https://sulphikersayudheen.github.io/portfolio/links.html" href="https://sulphikersayudheen.github.io/portfolio/links.html" target="_blank" rel="noopener">Profile</a></footer>
   <dialog id="viewer" aria-labelledby="viewerTitle">
     <h3 id="viewerTitle"></h3>
     <pre id="viewerText" tabindex="0"></pre>
@@ -368,12 +374,182 @@
   }
  ]
 };
+      /* English / German: texts are looked up by their English wording. */
+      const DE = {
+"Recruitment workspace": "Arbeitsbereich Recruiting",
+"AI Hiring Assistant": "KI-Assistent für Bewerbungen",
+"One job ad can bring in hundreds of applications. This assistant helps recruiters save time on the first check: it compares resumes with the job, shows the evidence and suggests a shortlist. A person always decides.": "Auf eine Stellenanzeige können Hunderte Bewerbungen kommen. Dieser Assistent hilft Recruitern, bei der ersten Durchsicht Zeit zu sparen: Er vergleicht Lebensläufe mit der Stelle, zeigt Belege und schlägt eine Vorauswahl vor. Entscheiden muss immer ein Mensch.",
+"See how it works in 10 seconds": "So funktioniert es, in 10 Sekunden",
+"No API key or upload needed. The demo loads a sample job and three invented resumes, then shows the finished shortlist.": "Ohne API-Schlüssel und ohne Hochladen. Die Demo lädt eine Beispielstelle und drei erfundene Lebensläufe und zeigt dann die fertige Vorauswahl.",
+"Try the demo": "Demo starten",
+"Demo running…": "Demo läuft…",
+"Role requirements": "Anforderungen der Stelle",
+"Job description": "Stellenbeschreibung",
+"required": "Pflichtfeld",
+"Paste the full job description here. Include responsibilities, qualifications and requirements.": "Fügen Sie hier die ganze Stellenbeschreibung ein, mit Aufgaben, Qualifikationen und Anforderungen.",
+"Must-have skills": "Muss-Kenntnisse",
+"(optional)": "(optional)",
+"e.g. SQL, Power BI, stakeholder communication, German B1": "z. B. SQL, Power BI, Stakeholder-Kommunikation, Deutsch B1",
+"Resumes": "Lebensläufe",
+"Choose or drop resume files": "Lebensläufe auswählen oder hier ablegen",
+"Drop resumes here": "Lebensläufe hier ablegen",
+"or click to choose PDF, DOCX or TXT files": "oder klicken und PDF-, DOCX- oder TXT-Dateien auswählen",
+"Up to 20 files, 14 MB each. Scanned PDFs work too.": "Bis zu 20 Dateien, je 14 MB. Gescannte PDFs gehen auch.",
+"Analyse your own resumes": "Eigene Lebensläufe auswerten",
+"Only this step needs a Gemini API key. You can create one in": "Nur für diesen Schritt brauchen Sie einen Gemini-API-Schlüssel. Sie können ihn hier erstellen:",
+". The resumes are sent to Google for the analysis, so only use files you are allowed to share.": ". Die Lebensläufe werden zur Auswertung an Google gesendet. Nutzen Sie deshalb nur Dateien, die Sie weitergeben dürfen.",
+"Gemini API key": "Gemini-API-Schlüssel",
+"Paste your Gemini API key": "Gemini-API-Schlüssel einfügen",
+"Show": "Anzeigen",
+"Hide": "Verbergen",
+"Used only in this page's memory and sent directly to Google's Gemini API. It is not saved by this app.": "Er bleibt nur im Speicher dieser Seite und geht direkt an die Gemini-API von Google. Diese App speichert ihn nicht.",
+"Model name": "Modellname",
+"Use a model name enabled for your Google AI Studio API key.": "Nutzen Sie ein Modell, das für Ihren Schlüssel aus Google AI Studio freigeschaltet ist.",
+"Analyse resumes": "Lebensläufe auswerten",
+"Analysing…": "Auswertung läuft…",
+"Preparing…": "Vorbereitung…",
+"Shortlist": "Vorauswahl",
+"Candidate ranking": "Rangliste",
+"Download CSV": "CSV herunterladen",
+"Print": "Drucken",
+"Start over": "Neu beginnen",
+"Sample results.": "Beispielergebnisse.",
+"The people are invented and these scores were prepared in advance, so this is not a live AI run. To get a live analysis, add your own Gemini API key in step 3.": "Die Personen sind erfunden und die Punkte wurden vorbereitet. Es ist also keine echte KI-Auswertung. Für eine echte Auswertung geben Sie in Schritt 3 Ihren eigenen Gemini-API-Schlüssel ein.",
+"Other candidates": "Weitere Personen",
+"Rank": "Rang",
+"Candidate": "Person",
+"Resume file": "Datei",
+"Total score": "Gesamtpunkte",
+"Skills /40": "Kenntnisse /40",
+"Experience /30": "Erfahrung /30",
+"Education /15": "Ausbildung /15",
+"Other /15": "Sonstiges /15",
+"Not analysed": "Nicht ausgewertet",
+"AI suggestion only. A person must make the final hiring decision.": "Nur ein Vorschlag der KI. Die Entscheidung muss ein Mensch treffen.",
+"Review the original resume and verify all claims before making any hiring decision.": "Prüfen Sie vor jeder Entscheidung den Original-Lebenslauf und alle Angaben.",
+"Built by Sulphiker Sayudheen ·": "Erstellt von Sulphiker Sayudheen ·",
+"Profile": "Profil",
+"Close": "Schließen",
+"Remove": "Entfernen",
+"View": "Ansehen",
+"RANK": "RANG",
+"Top strengths": "Größte Stärken",
+"Gaps": "Lücken",
+"Interview questions": "Fragen fürs Gespräch",
+"View matched skills and evidence": "Kenntnisse und Belege ansehen",
+"Matched skills": "Passende Kenntnisse",
+"Missing skills": "Fehlende Kenntnisse",
+"Relevant experience": "Relevante Erfahrung",
+"Education": "Ausbildung",
+"Evidence from resume": "Belege aus dem Lebenslauf",
+"Other requirements": "Weitere Anforderungen",
+"Not stated in resume": "Nicht im Lebenslauf angegeben",
+"None found in resume": "Keine im Lebenslauf gefunden",
+"None identified": "Keine erkannt",
+"None identified for this role": "Keine für diese Stelle erkannt",
+"None suggested": "Keine vorgeschlagen",
+"Name": "Name",
+"Education details": "Details zur Ausbildung",
+"Evidence": "Belege",
+"Strengths": "Stärken",
+"Reason": "Begründung",
+"Some files were not added:": "Einige Dateien wurden nicht hinzugefügt:",
+"This file could not be read.": "Diese Datei konnte nicht gelesen werden.",
+"This file is empty.": "Diese Datei ist leer.",
+"Could not encode the PDF.": "Die PDF-Datei konnte nicht verarbeitet werden.",
+"The TXT file is empty or unreadable.": "Die TXT-Datei ist leer oder nicht lesbar.",
+"DOCX reader could not load. Check your internet connection and reload the page.": "Der DOCX-Leser konnte nicht geladen werden. Prüfen Sie die Internetverbindung und laden Sie die Seite neu.",
+"This DOCX file could not be read. It may be damaged or password protected.": "Diese DOCX-Datei konnte nicht gelesen werden. Vielleicht ist sie beschädigt oder mit Passwort geschützt.",
+"No readable text was found in the DOCX file.": "In der DOCX-Datei wurde kein lesbarer Text gefunden.",
+"Unsupported file type.": "Dieser Dateityp wird nicht unterstützt.",
+"Gemini returned an incomplete score. Please try this file again.": "Gemini hat keine vollständige Bewertung geliefert. Bitte versuchen Sie diese Datei noch einmal.",
+"Gemini returned an unreadable assessment.": "Die Antwort von Gemini war nicht lesbar.",
+"Gemini returned an unreadable assessment. Please try this file again.": "Die Antwort von Gemini war nicht lesbar. Bitte versuchen Sie diese Datei noch einmal.",
+"Wrong API key. Check the key in the Gemini API key field and try again.": "Falscher API-Schlüssel. Prüfen Sie den Schlüssel im Feld und versuchen Sie es noch einmal.",
+"Google refused this API key. Check that it is active and allowed to use the Gemini API.": "Google hat diesen API-Schlüssel abgelehnt. Prüfen Sie, ob er aktiv ist und die Gemini-API nutzen darf.",
+"Model not found. Check the Model name field.": "Modell nicht gefunden. Prüfen Sie das Feld „Modellname“.",
+"Daily Gemini quota reached. Try again tomorrow or check your quota in Google AI Studio.": "Das Tageslimit von Gemini ist erreicht. Versuchen Sie es morgen wieder oder prüfen Sie Ihr Limit in Google AI Studio.",
+"Gemini rate limit reached. Wait a few minutes and try again, or check your quota in Google AI Studio.": "Zu viele Anfragen an Gemini. Warten Sie ein paar Minuten oder prüfen Sie Ihr Limit in Google AI Studio.",
+"Gemini is busy right now. Try this file again later.": "Gemini ist gerade ausgelastet. Versuchen Sie diese Datei später noch einmal.",
+"Gemini could not read this file. It may be damaged or password protected.": "Gemini konnte diese Datei nicht lesen. Vielleicht ist sie beschädigt oder mit Passwort geschützt.",
+"Gemini took too long to answer. Try this file again.": "Gemini hat zu lange gebraucht. Versuchen Sie diese Datei noch einmal.",
+"No internet connection, or Google could not be reached. Check your connection and any ad blocker or firewall, then try again.": "Keine Internetverbindung, oder Google ist nicht erreichbar. Prüfen Sie Verbindung, Werbeblocker und Firewall und versuchen Sie es noch einmal.",
+"To analyse your own resumes, enter a Gemini API key above. No key? Press Try the demo at the top of the page.": "Für eigene Lebensläufe geben Sie oben einen Gemini-API-Schlüssel ein. Kein Schlüssel? Klicken Sie ganz oben auf „Demo starten“.",
+"Wrong API key. It contains spaces or unusual characters. Copy it again from Google AI Studio.": "Falscher API-Schlüssel. Er enthält Leerzeichen oder ungewöhnliche Zeichen. Kopieren Sie ihn noch einmal aus Google AI Studio.",
+"Enter a Gemini model name.": "Geben Sie einen Gemini-Modellnamen ein.",
+"The job description is missing. Paste it into the Job description box.": "Die Stellenbeschreibung fehlt. Fügen Sie sie in das Feld „Stellenbeschreibung“ ein.",
+"Add at least one PDF, DOCX or TXT resume.": "Fügen Sie mindestens einen Lebenslauf als PDF, DOCX oder TXT hinzu.",
+"No internet connection. Connect and try again.": "Keine Internetverbindung. Stellen Sie die Verbindung her und versuchen Sie es noch einmal.",
+"Unknown error.": "Unbekannter Fehler.",
+"Analysis stopped": "Auswertung abgebrochen",
+"Analysis complete": "Auswertung fertig",
+"No resume could be analysed:": "Kein Lebenslauf konnte ausgewertet werden:",
+"The demo replaces the job description and resumes you entered. Continue?": "Die Demo ersetzt Ihre Stellenbeschreibung und Ihre Lebensläufe. Fortfahren?",
+"Loading the sample job and resumes": "Beispielstelle und Lebensläufe werden geladen",
+"Demo complete": "Demo fertig",
+"Demo finished. To run a live analysis of these samples or your own resumes, enter a Gemini API key and press Analyse resumes.": "Die Demo ist fertig. Für eine echte Auswertung geben Sie einen Gemini-API-Schlüssel ein und klicken auf „Lebensläufe auswerten“.",
+"SQL": "SQL",
+"Power BI": "Power BI",
+"Excel": "Excel",
+"Python": "Python",
+"Stakeholder communication": "Stakeholder-Kommunikation",
+"Power BI (basic)": "Power BI (Grundkenntnisse)",
+"Data Analyst at Northfield Logistics since 2022, Junior Analyst at Harbour Retail from 2020 to 2022.": "Data Analyst bei Northfield Logistics seit 2022, Junior Analyst bei Harbour Retail von 2020 bis 2022.",
+"BSc Statistics, 2020": "BSc Statistik, 2020",
+"English C1, German B2": "Englisch C1, Deutsch B2",
+"14 Power BI dashboards used by 60 warehouse managers": "14 Power-BI-Dashboards, genutzt von 60 Lagerleitungen",
+"SQL queries on a 40 million row shipment database": "SQL-Abfragen in einer Versanddatenbank mit 40 Millionen Zeilen",
+"Monthly presentations to the operations board": "Monatliche Präsentationen vor der Betriebsleitung",
+"Built 14 Power BI dashboards for warehouse managers": "Hat 14 Power-BI-Dashboards für Lagerleitungen gebaut",
+"Writes SQL on a 40 million row database": "Schreibt SQL für eine Datenbank mit 40 Millionen Zeilen",
+"Cut weekly reporting from 9 hours to 2 with Python": "Hat den Wochenbericht mit Python von 9 auf 2 Stunden verkürzt",
+"Experience with staffing data is not stated in resume": "Erfahrung mit Personaldaten ist im Lebenslauf nicht angegeben",
+"The resume shows direct Power BI, SQL and Python work in a logistics company. The results are specific and match the main tasks of the role.": "Der Lebenslauf zeigt direkte Arbeit mit Power BI, SQL und Python in einem Logistikunternehmen. Die Ergebnisse sind konkret und passen zu den Hauptaufgaben der Stelle.",
+"How did you decide which KPIs to show warehouse managers?": "Wie haben Sie entschieden, welche KPIs die Lagerleitungen sehen?",
+"How do you check data quality before a report goes out?": "Wie prüfen Sie die Datenqualität, bevor ein Bericht rausgeht?",
+"Which steps did you automate to cut reporting to 2 hours?": "Welche Schritte haben Sie automatisiert, um den Bericht in 2 Stunden zu schaffen?",
+"Shift Lead at Riverside Warehouse since 2021.": "Schichtleiter bei Riverside Warehouse seit 2021.",
+"BA Business Administration, 2020": "BA Betriebswirtschaft, 2020",
+"English C1, German B1": "Englisch C1, Deutsch B1",
+"Leads a team of 25 people and plans daily staffing": "Führt ein Team von 25 Personen und plant den täglichen Personaleinsatz",
+"Weekly productivity report in Excel": "Wöchentlicher Produktivitätsbericht in Excel",
+"One staffing dashboard in Power BI": "Ein Dashboard zur Personalplanung in Power BI",
+"Leads a team of 25 and plans daily staffing": "Führt ein 25-köpfiges Team und plant den täglichen Personaleinsatz",
+"Shares a weekly productivity report in Excel": "Teilt jede Woche einen Produktivitätsbericht in Excel",
+"Built one staffing dashboard in Power BI": "Hat ein Dashboard zur Personalplanung in Power BI gebaut",
+"SQL is not stated in resume": "SQL ist im Lebenslauf nicht angegeben",
+"Power BI is listed as basic": "Power BI ist nur mit Grundkenntnissen angegeben",
+"Python is not stated in resume": "Python ist im Lebenslauf nicht angegeben",
+"The resume shows solid shift leadership and regular Excel reporting. SQL is missing and Power BI experience is still basic.": "Der Lebenslauf zeigt solide Schichtleitung und regelmäßige Berichte in Excel. SQL fehlt, und bei Power BI sind es bisher nur Grundkenntnisse.",
+"Walk us through the staffing dashboard you built.": "Erklären Sie uns bitte das Dashboard, das Sie gebaut haben.",
+"How would you find the cause of a drop in productivity?": "Wie würden Sie die Ursache finden, wenn die Produktivität sinkt?",
+"How would you approach learning SQL for this role?": "Wie würden Sie SQL für diese Stelle lernen?",
+"Customer Service Assistant at Corner Market since 2023.": "Mitarbeiter im Kundenservice bei Corner Market seit 2023.",
+"English C1. German level is not stated in resume.": "Englisch C1. Das Deutschniveau ist im Lebenslauf nicht angegeben.",
+"Serves around 200 customers a day": "Betreut rund 200 Kunden am Tag",
+"Trains new staff": "Arbeitet neue Kollegen ein",
+"SQL, Power BI and Excel are not stated in resume": "SQL, Power BI und Excel sind im Lebenslauf nicht angegeben",
+"Degree is not stated in resume": "Ein Studienabschluss ist im Lebenslauf nicht angegeben",
+"German level is not stated in resume": "Das Deutschniveau ist im Lebenslauf nicht angegeben",
+"The resume shows customer service work with no data analysis or reporting. The required SQL and Power BI skills are not stated in resume.": "Der Lebenslauf zeigt Arbeit im Kundenservice, aber keine Datenanalyse und keine Berichte. Die geforderten Kenntnisse in SQL und Power BI sind nicht angegeben.",
+"What interests you about working with data?": "Was interessiert Sie an der Arbeit mit Daten?",
+"Have you used spreadsheets in any setting?": "Haben Sie schon einmal mit Tabellen gearbeitet?",
+"How do you explain a process to new staff?": "Wie erklären Sie neuen Kollegen einen Ablauf?",
+"Data Analyst, Warehouse Operations (sample job)\n\nYour tasks\n- Build and maintain Power BI dashboards for productivity, staffing and delivery performance.\n- Write SQL queries to collect, check and combine data from our warehouse systems.\n- Present results in simple language to shift leads and managers.\n\nYour profile\n- Degree in business, statistics, data management or a similar field.\n- At least 2 years of experience in data analysis, reporting or operations.\n- English C1 and German B1. Python is a plus.": "Data Analyst, Lagerbetrieb (Beispielstelle)\n\nIhre Aufgaben\n- Power-BI-Dashboards zu Produktivität, Personaleinsatz und Lieferleistung bauen und pflegen.\n- SQL-Abfragen schreiben, um Daten aus unseren Lagersystemen zu sammeln, zu prüfen und zu verbinden.\n- Ergebnisse für Schichtleitungen und Führungskräfte einfach erklären.\n\nIhr Profil\n- Studium in BWL, Statistik, Datenmanagement oder einem ähnlichen Fach.\n- Mindestens 2 Jahre Erfahrung in Datenanalyse, Reporting oder Betriebsleitung.\n- Englisch C1 und Deutsch B1. Python ist ein Plus.",
+"SQL, Power BI, Excel, stakeholder communication": "SQL, Power BI, Excel, Stakeholder-Kommunikation",
+"MARA LINDQVIST (invented person)\nData Analyst\n\nEXPERIENCE\nData Analyst, Northfield Logistics, 2022 to present\n- Built 14 Power BI dashboards used by 60 warehouse managers\n- Write SQL queries on a 40 million row shipment database\n- Cut weekly reporting from 9 hours to 2 with Python\n- Present results to the operations board every month\n\nJunior Analyst, Harbour Retail, 2020 to 2022\n- Prepared weekly sales reports in Excel\n\nEDUCATION\nBSc Statistics, 2020\n\nLANGUAGES\nEnglish C1, German B2": "MARA LINDQVIST (erfundene Person)\nData Analyst\n\nBERUFSERFAHRUNG\nData Analyst, Northfield Logistics, 2022 bis heute\n- 14 Power-BI-Dashboards gebaut, genutzt von 60 Lagerleitungen\n- SQL-Abfragen in einer Versanddatenbank mit 40 Millionen Zeilen\n- Wochenbericht mit Python von 9 auf 2 Stunden verkürzt\n- Stellt die Ergebnisse jeden Monat der Betriebsleitung vor\n\nJunior Analyst, Harbour Retail, 2020 bis 2022\n- Wöchentliche Verkaufsberichte in Excel erstellt\n\nAUSBILDUNG\nBSc Statistik, 2020\n\nSPRACHEN\nEnglisch C1, Deutsch B2",
+"JONAS EXAMPLE (invented person)\nShift Lead\n\nEXPERIENCE\nShift Lead, Riverside Warehouse, 2021 to present\n- Lead a team of 25 people and plan daily staffing\n- Share a weekly productivity report in Excel with managers\n- Built one staffing dashboard in Power BI (basic level)\n\nEDUCATION\nBA Business Administration, 2020\n\nLANGUAGES\nEnglish C1, German B1": "JONAS EXAMPLE (erfundene Person)\nSchichtleiter\n\nBERUFSERFAHRUNG\nSchichtleiter, Riverside Warehouse, 2021 bis heute\n- Führt ein Team von 25 Personen und plant den täglichen Personaleinsatz\n- Teilt jede Woche einen Produktivitätsbericht in Excel mit den Führungskräften\n- Hat ein Dashboard zur Personalplanung in Power BI gebaut (Grundkenntnisse)\n\nAUSBILDUNG\nBA Betriebswirtschaft, 2020\n\nSPRACHEN\nEnglisch C1, Deutsch B1",
+"SAM PLACEHOLDER (invented person)\nCustomer Service Assistant\n\nEXPERIENCE\nCustomer Service Assistant, Corner Market, 2023 to present\n- Serve around 200 customers a day\n- Train new staff\n\nLANGUAGES\nEnglish C1": "SAM PLACEHOLDER (erfundene Person)\nMitarbeiter im Kundenservice\n\nBERUFSERFAHRUNG\nMitarbeiter im Kundenservice, Corner Market, 2023 bis heute\n- Betreut rund 200 Kunden am Tag\n- Arbeitet neue Kollegen ein\n\nSPRACHEN\nEnglisch C1"
+};
+      let lang = "en";
+      const tr = text => lang === "de" && Object.hasOwn(DE, text) ? DE[text] : text;
+      const say = (en, de) => lang === "de" ? de : en;
       const DEMO_FILES = new Map(); // sample File object -> its text
 
       // stop = true means every other file would fail for the same reason.
       class AppError extends Error {
         constructor(message, { stop = false, retry = false, waitSeconds = 0 } = {}) {
-          super(message);
+          super(tr(message));
           this.stop = stop; this.retry = retry; this.waitSeconds = waitSeconds;
         }
       }
@@ -384,13 +560,13 @@
         const input = $("apiKey");
         const reveal = input.type === "password";
         input.type = reveal ? "text" : "password";
-        $("toggleKey").textContent = reveal ? "Hide" : "Show";
+        $("toggleKey").textContent = tr(reveal ? "Hide" : "Show");
         $("toggleKey").setAttribute("aria-pressed", String(reveal));
       });
 
       function showStatus(message, type = "info", items = []) {
         const el = $("status");
-        el.textContent = message;
+        el.textContent = tr(message);
         el.className = "status " + type;
         if (items.length) addList(el, items);
       }
@@ -421,9 +597,9 @@
           const remove = document.createElement("button");
           remove.type = "button";
           remove.className = "danger";
-          remove.textContent = "Remove";
+          remove.textContent = tr("Remove");
           remove.disabled = state.busy;
-          remove.setAttribute("aria-label", "Remove " + file.name);
+          remove.setAttribute("aria-label", tr("Remove") + ": " + file.name);
           remove.addEventListener("click", () => {
             if (state.busy) return;
             state.files.splice(index, 1);
@@ -433,11 +609,11 @@
           actions.className = "file-actions";
           if (DEMO_FILES.has(file)) {
             const view = document.createElement("button");
-            view.type = "button"; view.className = "view"; view.textContent = "View";
-            view.setAttribute("aria-label", "View " + file.name);
+            view.type = "button"; view.className = "view"; view.textContent = tr("View");
+            view.setAttribute("aria-label", tr("View") + ": " + file.name);
             view.addEventListener("click", () => {
               $("viewerTitle").textContent = file.name;
-              $("viewerText").textContent = DEMO_FILES.get(file);
+              $("viewerText").textContent = tr(DEMO_FILES.get(file));
               $("viewer").showModal();
             });
             actions.appendChild(view);
@@ -446,19 +622,19 @@
           li.append(name, actions);
           list.appendChild(li);
         });
-        $("fileCount").textContent = state.files.length + " of " + MAX_FILES + " files selected";
+        $("fileCount").textContent = say(state.files.length + " of " + MAX_FILES + " files selected", state.files.length + " von " + MAX_FILES + " Dateien ausgewählt");
       }
       function addFiles(fileList) {
         if (state.busy) return;
         clearStatus();
         const rejected = [];
         for (const file of Array.from(fileList || [])) {
-          if (!allowed.has(extension(file))) { rejected.push(file.name + ": only PDF, DOCX and TXT files are accepted."); continue; }
-          if (file.size > MAX_BYTES) { rejected.push(file.name + ": larger than 14 MB."); continue; }
+          if (!allowed.has(extension(file))) { rejected.push(file.name + say(": only PDF, DOCX and TXT files are accepted.", ": Nur PDF-, DOCX- und TXT-Dateien sind möglich.")); continue; }
+          if (file.size > MAX_BYTES) { rejected.push(file.name + say(": larger than 14 MB.", ": größer als 14 MB.")); continue; }
           if (state.files.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified)) {
-            rejected.push(file.name + ": already in the list."); continue;
+            rejected.push(file.name + say(": already in the list.", ": schon in der Liste.")); continue;
           }
-          if (state.files.length >= MAX_FILES) { rejected.push(file.name + ": the limit is " + MAX_FILES + " files."); continue; }
+          if (state.files.length >= MAX_FILES) { rejected.push(file.name + say(": the limit is " + MAX_FILES + " files.", ": Das Limit sind " + MAX_FILES + " Dateien.")); continue; }
           state.files.push(file);
         }
         renderFiles();
@@ -590,11 +766,11 @@
       }
       function parseAssessment(payload) {
         const blocked = payload && payload.promptFeedback && payload.promptFeedback.blockReason;
-        if (blocked) throw new AppError("Gemini blocked this resume (" + blocked + ").");
+        if (blocked) throw new AppError(say("Gemini blocked this resume (", "Gemini hat diesen Lebenslauf blockiert (") + blocked + ").");
         const first = payload && payload.candidates && payload.candidates[0];
         const parts = first && first.content && first.content.parts;
         const text = Array.isArray(parts) ? parts.filter(p => !p.thought).map(p => p.text || "").join("").trim() : "";
-        if (!text) throw new AppError("Gemini returned no assessment for this file" + (first && first.finishReason ? " (" + first.finishReason + ")" : "") + ".");
+        if (!text) throw new AppError(say("Gemini returned no assessment for this file", "Gemini hat für diese Datei keine Bewertung geliefert") + (first && first.finishReason ? " (" + first.finishReason + ")" : "") + ".");
         try { return JSON.parse(text); }
         catch (_) { throw new AppError("Gemini returned an unreadable assessment. Please try this file again."); }
       }
@@ -640,7 +816,7 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
         if (status >= 500) return new AppError("Gemini is busy right now. Try this file again later.", { retry: true, waitSeconds: 5 });
         if (status === 400 && /document|pdf|page|mime|process/i.test(detail))
           return new AppError("Gemini could not read this file. It may be damaged or password protected.");
-        return new AppError("Gemini request failed (" + status + "). " + detail);
+        return new AppError(say("Gemini request failed (", "Anfrage an Gemini fehlgeschlagen (") + status + "). " + detail);
       }
 
       async function callGemini(apiKey, model, prepared, job, mustHave) {
@@ -659,7 +835,7 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
             method: "POST",
             headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
             body: JSON.stringify({
-              system_instruction: { parts: [{ text: SYSTEM_RULES }] },
+              system_instruction: { parts: [{ text: lang === "de" ? SYSTEM_RULES.replace("OUTPUT: concise English.", "OUTPUT: concise, natural German. Use formal Sie in the questions.").replace('"Not stated in resume"', '"Nicht im Lebenslauf angegeben"') : SYSTEM_RULES }] },
               contents: [{ role: "user", parts }],
               generationConfig: { responseMimeType: "application/json", responseSchema }
             }),
@@ -685,7 +861,7 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
           catch (err) {
             if (!err.retry || attempt >= 3) throw err;
             for (let left = err.waitSeconds; left > 0; left--) {
-              $("progressText").textContent = "Waiting " + left + " s before trying again. " + label;
+              $("progressText").textContent = say("Waiting " + left + " s before trying again. ", "Neuer Versuch in " + left + " s. ") + label;
               await sleep(1000);
             }
             $("progressText").textContent = label;
@@ -696,7 +872,7 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
       function makeEl(tag, className, text) {
         const el = document.createElement(tag);
         if (className) el.className = className;
-        if (text !== undefined) el.textContent = text;
+        if (text !== undefined) el.textContent = tr(text);
         return el;
       }
       function addList(parent, items, ordered = false) {
@@ -707,7 +883,7 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
       function renderCandidate(candidate, rank) {
         const card = makeEl("article", "candidate-card");
         const rankLine = makeEl("div", "rank-line");
-        rankLine.append(makeEl("span", "rank", "RANK " + rank));
+        rankLine.append(makeEl("span", "rank", tr("RANK") + " " + rank));
         const score = makeEl("div", "score", String(candidate.total));
         score.appendChild(makeEl("small", "", " / 100"));
         rankLine.appendChild(score);
@@ -722,8 +898,8 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
         card.appendChild(makeEl("h4", "", "Interview questions"));
         addList(card, candidate.interviewQuestions, true);
         const breakdown = makeEl("div", "score-breakdown",
-          "Skills " + candidate.skillScore + "/40 · Experience " + candidate.experienceScore +
-          "/30 · Education " + candidate.educationScore + "/15 · Other " + candidate.otherScore + "/15");
+          say("Skills ", "Kenntnisse ") + candidate.skillScore + say("/40 · Experience ", "/40 · Erfahrung ") + candidate.experienceScore +
+          say("/30 · Education ", "/30 · Ausbildung ") + candidate.educationScore + say("/15 · Other ", "/15 · Sonstiges ") + candidate.otherScore + "/15");
         card.appendChild(breakdown);
         const evidence = makeEl("details");
         evidence.style.marginTop = "12px";
@@ -744,6 +920,7 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
         return card;
       }
       function renderResults(failures) {
+        state.failures = failures;
         const sorted = ranked();
         const grid = $("candidateGrid");
         grid.replaceChildren();
@@ -773,12 +950,12 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
       const CSV_SEPARATOR = (1.5).toLocaleString().includes(",") ? ";" : ",";
       $("csvBtn").addEventListener("click", () => {
         const headers = ["Rank", "Name", "Resume file", "Total score", "Skills /40", "Experience /30", "Education /15", "Other /15", "Matched skills", "Missing skills", "Relevant experience", "Education details", "Other requirements", "Evidence", "Strengths", "Gaps", "Reason", "Interview questions"];
-        const sorted = ranked();
-        const lines = [headers.map(csvCell).join(CSV_SEPARATOR)];
+        const sorted = ranked(), list = items => items.map(tr).join("; ");
+        const lines = [headers.map(h => csvCell(tr(h))).join(CSV_SEPARATOR)];
         sorted.forEach((c, i) => lines.push([
-          i + 1, c.name, c.fileName, c.total, c.skillScore, c.experienceScore, c.educationScore, c.otherScore,
-          c.matchedSkills.join("; "), c.missingSkills.join("; "), c.relevantExperience, c.education,
-          c.otherRequirements, c.evidence.join("; "), c.strengths.join("; "), c.gaps.join("; "), c.reason, c.interviewQuestions.join("; ")
+          i + 1, tr(c.name), c.fileName, c.total, c.skillScore, c.experienceScore, c.educationScore, c.otherScore,
+          list(c.matchedSkills), list(c.missingSkills), tr(c.relevantExperience), tr(c.education),
+          tr(c.otherRequirements), list(c.evidence), list(c.strengths), list(c.gaps), tr(c.reason), list(c.interviewQuestions)
         ].map(csvCell).join(CSV_SEPARATOR)));
         const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
         const link = document.createElement("a");
@@ -796,7 +973,7 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
       $("resetBtn").addEventListener("click", () => {
         state.files = []; state.results = [];
         $("apiKey").value = ""; $("apiKey").type = "password";
-        $("toggleKey").textContent = "Show"; $("toggleKey").setAttribute("aria-pressed", "false");
+        $("toggleKey").textContent = tr("Show"); $("toggleKey").setAttribute("aria-pressed", "false");
         $("modelName").value = DEFAULT_MODEL;
         $("jobDescription").value = ""; $("mustHave").value = "";
         $("results").classList.add("hidden"); $("progressWrap").style.display = "none";
@@ -811,7 +988,7 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
         $("jobDescription").readOnly = busy;
         $("mustHave").readOnly = busy;
         $("fileInput").disabled = busy;
-        $("analyseBtn").textContent = busy ? "Analysing…" : "Analyse resumes";
+        $("analyseBtn").textContent = tr(busy ? "Analysing…" : "Analyse resumes");
         renderFiles();
       }
 
@@ -840,15 +1017,15 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
         $("progressCount").textContent = "0 / " + files.length;
         try {
           for (let i = 0; i < files.length; i++) {
-            $("progressText").textContent = "Analysing " + files[i].name;
+            $("progressText").textContent = say("Analysing ", "Auswertung: ") + files[i].name;
             try {
               const prepared = await prepareResume(files[i]);
               successful.push(normalizeCandidate(await callWithRetry(apiKey, model, prepared, job, mustHave), files[i].name));
             } catch (err) {
-              failures.push(files[i].name + ": " + (err && err.message ? err.message : "Unknown error."));
+              failures.push(files[i].name + ": " + (err && err.message ? err.message : tr("Unknown error.")));
               if (err.stop) {
                 stopReason = err.message;
-                files.slice(i + 1).forEach(f => failures.push(f.name + ": not started, because the analysis stopped."));
+                files.slice(i + 1).forEach(f => failures.push(f.name + say(": not started, because the analysis stopped.", ": nicht gestartet, weil die Auswertung abgebrochen wurde.")));
                 break;
               }
             }
@@ -859,10 +1036,10 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
           setBusy(false);
         }
         state.results = successful;
-        $("progressText").textContent = stopReason ? "Analysis stopped" : "Analysis complete";
+        $("progressText").textContent = tr(stopReason ? "Analysis stopped" : "Analysis complete");
         if (successful.length) {
           renderResults(failures);
-          const summary = successful.length + " of " + files.length + " resumes analysed. ";
+          const summary = say(successful.length + " of " + files.length + " resumes analysed. ", successful.length + " von " + files.length + " Lebensläufen ausgewertet. ");
           if (failures.length) showStatus(summary + stopReason, stopReason ? "error" : "info", failures);
           else showStatus(summary, "success");
           $("results").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -876,49 +1053,83 @@ OUTPUT: concise English. reason: exactly two sentences. strengths: up to three, 
       // Demo: prepared answers go through the same scoring, ranking and display code as a live run.
       async function runDemo() {
         if (state.busy) return;
-        if ((state.files.some(f => !DEMO_FILES.has(f)) || ($("jobDescription").value.trim() && $("jobDescription").value !== DEMO.job))
-          && !confirm("The demo replaces the job description and resumes you entered. Continue?")) return;
+        if ((state.files.some(f => !DEMO_FILES.has(f)) || ($("jobDescription").value.trim() && ![DEMO.job, DE[DEMO.job]].includes($("jobDescription").value)))
+          && !confirm(tr("The demo replaces the job description and resumes you entered. Continue?"))) return;
         clearStatus();
         DEMO_FILES.clear();
         $("results").classList.add("hidden");
-        $("jobDescription").value = DEMO.job;
-        $("mustHave").value = DEMO.must;
+        $("jobDescription").value = tr(DEMO.job);
+        $("mustHave").value = tr(DEMO.must);
         state.files = DEMO.items.map(item => {
           const file = new File([item.text], item.file, { type: "text/plain" });
           DEMO_FILES.set(file, item.text);
           return file;
         });
         setBusy(true);
-        $("analyseBtn").textContent = "Analyse resumes";
-        $("demoBtn").textContent = "Demo running…";
+        $("analyseBtn").textContent = tr("Analyse resumes");
+        $("demoBtn").textContent = tr("Demo running…");
         $("progressWrap").style.display = "block";
         $("progressBar").value = 0;
-        $("progressText").textContent = "Loading the sample job and resumes";
+        $("progressText").textContent = tr("Loading the sample job and resumes");
         $("progressCount").textContent = "0 / " + DEMO.items.length;
         $("fileList").scrollIntoView({ behavior: "smooth", block: "center" });
         try {
           await sleep(1500);
           $("progressWrap").scrollIntoView({ behavior: "smooth", block: "center" });
           for (let i = 0; i < DEMO.items.length; i++) {
-            $("progressText").textContent = "Demo: comparing " + DEMO.items[i].file + " with the job";
+            $("progressText").textContent = say("Demo: comparing " + DEMO.items[i].file + " with the job", "Demo: " + DEMO.items[i].file + " wird mit der Stelle verglichen");
             await sleep(1300);
             $("progressBar").value = Math.round(((i + 1) / DEMO.items.length) * 100);
             $("progressCount").textContent = (i + 1) + " / " + DEMO.items.length;
           }
           state.results = DEMO.items.map(item => normalizeCandidate(item.result, item.file));
-          $("progressText").textContent = "Demo complete";
+          $("progressText").textContent = tr("Demo complete");
           $("demoBanner").classList.remove("hidden");
           renderResults([]);
           showStatus("Demo finished. To run a live analysis of these samples or your own resumes, enter a Gemini API key and press Analyse resumes.", "success");
           $("results").scrollIntoView({ behavior: "smooth", block: "start" });
         } finally {
           setBusy(false);
-          $("demoBtn").textContent = "Try the demo";
+          $("demoBtn").textContent = tr("Try the demo");
         }
       }
       $("demoBtn").addEventListener("click", runDemo);
       $("viewerClose").addEventListener("click", () => $("viewer").close());
-      renderFiles();
+
+      // Page language. Texts written by the script go through tr() or say().
+      const norm = x => x.replace(/\s+/g, " ").trim(), texts = [], attrs = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, n =>
+        n.parentElement.closest("script,.lang,#demoBtn,#analyseBtn,#toggleKey,#fileCount,#progressText,#progressCount") || !norm(n.data) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+      while (walk.nextNode()) texts.push([walk.currentNode, walk.currentNode.data]);
+      for (const a of ["placeholder", "aria-label"]) document.querySelectorAll("body [" + a + "]").forEach(e => attrs.push([e, a, e.getAttribute(a)]));
+      function setLang(next, save) {
+        if (state.busy) return;
+        const before = [DEMO.job, DE[DEMO.job]].includes($("jobDescription").value), beforeMust = [DEMO.must, DE[DEMO.must]].includes($("mustHave").value);
+        lang = next; document.documentElement.lang = next;
+        document.title = tr("AI Hiring Assistant");
+        texts.forEach(([n, raw]) => { n.data = raw.replace(/\S[\s\S]*\S|\S/, m => tr(norm(m))); });
+        attrs.forEach(([e, a, v]) => e.setAttribute(a, tr(v)));
+        if (before) $("jobDescription").value = tr(DEMO.job);
+        if (beforeMust) $("mustHave").value = tr(DEMO.must);
+        $("demoBtn").textContent = tr("Try the demo"); $("analyseBtn").textContent = tr("Analyse resumes");
+        $("toggleKey").textContent = tr($("apiKey").type === "password" ? "Show" : "Hide");
+        $("progressWrap").style.display = "none"; $("progressText").textContent = tr("Preparing…");
+        clearStatus(); renderFiles();
+        if (state.results.length) renderResults(state.failures || []);
+        document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
+        document.querySelectorAll("[data-home]").forEach(a => { a.href = a.dataset.home + "?lang=" + next; });
+        if (save) {
+          try { localStorage.setItem("lang", next); } catch (_) {}
+          const u = new URL(location.href);
+          if (u.searchParams.has("lang")) { u.searchParams.set("lang", next); try { history.replaceState(null, "", u); } catch (_) {} }
+        }
+      }
+      document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+      const okLang = l => l === "de" || l === "en";
+      const asked = new URLSearchParams(location.search).get("lang");
+      let saved = null; try { saved = localStorage.getItem("lang"); } catch (_) {}
+      if (okLang(asked)) setLang(asked, true);
+      else setLang(okLang(saved) ? saved : /^de/i.test(navigator.language || "") ? "de" : "en", false);
       if (location.hash === "#demo") runDemo();
     })();
   </script>

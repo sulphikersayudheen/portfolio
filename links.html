@@ -243,7 +243,7 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
   </header>
   <section class="row">
     <nav class="links">
-      <a class="lbtn ease l1" href="https://sulphikersayudheen.github.io/portfolio/"><span class="z">Portfolio</span><small class="z" data-t="b1">Projects and certificates</small><span class="arr">&rarr;</span></a>
+      <a class="lbtn ease l1" data-own href="https://sulphikersayudheen.github.io/portfolio/"><span class="z">Portfolio</span><small class="z" data-t="b1">Projects and certificates</small><span class="arr">&rarr;</span></a>
       <a class="lbtn ease l2" href="https://www.linkedin.com/in/sulphikersayudheen"><span class="z">LinkedIn</span><small class="z" data-t="b2">Professional profile</small><span class="arr">&rarr;</span></a>
       <a class="lbtn ease l3" href="https://www.youtube.com/@ShiftToData"><span class="z">YouTube</span><small class="z" data-t="b3">Data projects explained</small><span class="arr">&rarr;</span></a>
     </nav>
@@ -410,12 +410,12 @@ open:'Offen für Stellen in Operations, Daten und Teamleitung in Deutschland',lv
 o:`<h2 id="dlgh">Betriebsleitung</h2><p>Ich bin Betriebsleiter bei der Malou Gastro GmbH in Berlin und führe 30–40 Mitarbeitende in mehreren Betrieben.</p>
 <h3>Meine täglichen Aufgaben</h3><ul><li>Schichten planen und Arbeitszeiten prüfen</li><li>Bestellungen, Lieferanten und die monatliche Inventur steuern</li><li>Umsatz, Kosten und Bestand im Blick behalten, um Probleme früh zu erkennen</li><li>Neue Teammitglieder einarbeiten</li></ul>
 <h3>Mein Hintergrund</h3><p>Logistik bei Amazon in Berlin, Supervisor eines Teams von über 25 Personen im Hotel Park Inn am Alexanderplatz, davor Vertrieb und Polizeidienst in Indien. Ich habe zwei MBA-Abschlüsse, einen davon in Big Data Management.</p>
-<div class="go"><a class="main" href="${P}#experience">Berufserfahrung (Englisch)</a><a href="${P}#education">Zertifikate</a></div>`,
+<div class="go"><a class="main" href="${P}#experience">Berufserfahrung</a><a href="${P}#education">Zertifikate</a></div>`,
 a:`<h2 id="dlgh">KI &amp; Automatisierung</h2><p>Neue Technik lerne ich, indem ich damit etwas baue. Jedes Projekt beginnt mit einem echten Problem aus dem Arbeitsalltag. Die KI übernimmt die Routine, der Mensch entscheidet.</p>
 <h3>1. KI-Assistent für Bewerbungen (zum Ausprobieren)</h3><div class="for"><b>Wofür er da ist:</b> Auf eine Stellenanzeige können Hunderte Bewerbungen kommen. Das Tool soll HR bei der ersten Durchsicht Zeit sparen.</div>
 <video muted loop playsinline autoplay controls poster="video/ai-preview-poster.jpg" aria-label="Vorschau ohne Ton: KI-Assistent für Bewerbungen mit Beispieldaten"><source src="video/ai-preview-loop.mp4" type="video/mp4"></video>
 <ul><li>Vergleicht bis zu 20 Lebensläufe auf einmal mit der Stelle</li><li>Bewertet jede Person mit Punkten und Gründen aus dem Lebenslauf</li><li>Schlägt Fragen für das Vorstellungsgespräch vor</li></ul>
-<div class="go"><a class="main" href="ai-hiring-assistant/">Live-Demo testen (Englisch)</a><a href="${P}#ai-projects">Video mit Ton (Englisch)</a></div><small>Keine Anmeldung nötig. Die Demo zeigt erfundene Personen und vorbereitete Beispielergebnisse.</small>
+<div class="go"><a class="main" href="ai-hiring-assistant/">Live-Demo testen</a><a href="${P}#ai-projects">Video mit Ton (Englisch)</a></div><small>Keine Anmeldung nötig. Die Demo zeigt erfundene Personen und vorbereitete Beispielergebnisse.</small>
 <h3>2. Shift Operations Analyst (in Arbeit)</h3><div class="for"><b>Wofür er da ist:</b> Wenn sich jemand krankmeldet, braucht die Schichtleitung schnell Ersatz. Dieser „KI-Mitarbeiter“ soll die Nachricht lesen, den Schichtplan prüfen und vorschlagen, wer einspringen kann. Die Leitung gibt frei.</div><small>Ich baue ihn für einen KI-Hackathon. Die Demo folgt im Januar 2027.</small>`,
 d:`<h2 id="dlgh">Daten &amp; Dashboards</h2><p>Mit Power BI, SQL und Excel mache ich sichtbar, was im Betrieb passiert, damit das Team handeln kann. Außerdem lerne ich Python.</p>
 <h3>Beispiel: Dashboard zur Schichtbesetzung</h3><div class="for"><b>Wofür es da ist:</b> Es zeigt, welche Schichten zu wenig Personal haben und wann das passiert.</div>
@@ -454,15 +454,19 @@ function setLang(l,save){
   $('#back').textContent=t.back;$('#dlgx').setAttribute('aria-label',t.close);
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   if(current)body.innerHTML=t[current];
-  setMail(l);
+  setMail(l);ownLinks();
   if(save)try{localStorage.setItem('lang',l)}catch(_){}
   chars=$$('.c')}
-$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.lang,true);const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',lang);try{history.replaceState(null,'',u)}catch(_){}}}));
+/* links to my own pages carry the chosen language */
+function ownLinks(){$$('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!/^(https:\/\/sulphikersayudheen\.github\.io\/portfolio\/|ai-hiring-assistant\/)/.test(h))return;const[p,x]=h.split('#');a.setAttribute('href',p.split('?')[0]+'?lang='+lang+(x?'#'+x:''))})}
+addEventListener('pageshow',e=>{if(e.persisted)try{const l=localStorage.getItem('lang');if(T[l]&&l!==lang)setLang(l,true)}catch(_){}});
 /* first visit: follow the visitor's browser language; ?lang=de or ?lang=en always wins */
 let pick=new URLSearchParams(location.search).get('lang');
+const fromLink=!!T[pick];
 if(!T[pick])try{pick=localStorage.getItem('lang')}catch(_){}
 if(!T[pick])pick=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en';
-setLang(pick,false);
+setLang(pick,fromLink);
 
 /* the visitor picks the language and where to write */
 const mm=$('#mm');
@@ -476,7 +480,7 @@ $$('[data-ml]').forEach(b=>b.addEventListener('click',()=>setMail(b.dataset.ml))
 $('#m4').addEventListener('click',async()=>{const t=T[ml],n=$('#m4 small');if(await copyText((ml==='de'?'An: ':'To: ')+to+'\n'+(ml==='de'?'Betreff: ':'Subject: ')+t.subj+'\n\n'+t.msg)){n.textContent=T[lang].mm4ok;clearTimeout(c4);c4=setTimeout(()=>{n.textContent=T[lang].mm4s},4000)}});
 
 /* details */
-$$('.more').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.open;body.innerHTML=T[lang][current];if(calm)body.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});dlg.showModal();dlg.scrollTop=0}));
+$$('.more').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.open;body.innerHTML=T[lang][current];ownLinks();if(calm)body.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});dlg.showModal();dlg.scrollTop=0}));
 $('#dlgx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{current=null;body.innerHTML=''});

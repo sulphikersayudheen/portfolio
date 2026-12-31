@@ -590,6 +590,22 @@
       ul { margin-left: 16px; }
     }
 
+    .nav-links { margin-left: auto; }
+    .lang { order: 3; display: flex; flex-shrink: 0; margin-left: 18px; padding: 3px; border-radius: 999px; background: rgba(12,26,56,.7); border: 1px solid rgba(148,197,255,.28); }
+    .lang button { min-width: 38px; min-height: 28px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 700 12.5px Inter, system-ui, sans-serif; cursor: pointer; }
+    .lang button:hover { color: #fff; } .lang [aria-pressed=true], .lang [aria-pressed=true]:hover { background: var(--accent); color: #06142b; }
+    @media (max-width: 1100px) {
+      .menu-btn { display: inline-flex; order: 4; margin-left: 10px; }
+      .lang { margin-left: auto; } .lang button { min-width: 42px; min-height: 34px; }
+      .nav-inner { position: relative; padding: 10px 20px; }
+      .nav-links { display: none; position: absolute; top: calc(100% + 6px); right: 16px; width: 230px; padding: 8px; border-radius: 16px; background: #0f2145; border: 1px solid rgba(148,197,255,.35); box-shadow: 0 22px 50px rgba(0,4,16,.75); }
+      .nav-links.open { display: grid; gap: 0; }
+      .nav-links a { padding: 12px; font-size: 16px; color: var(--text); border-radius: 10px; }
+    }
+    .cert > div { min-width: 0; overflow-wrap: break-word; }
+    @media (max-width: 560px) { .cert { flex-direction: column; align-items: flex-start; gap: 8px; } }
+    .headline, h2, h3, h4, .kw h3 { hyphens: manual; overflow-wrap: break-word; }
+
     @media (prefers-reduced-motion: reduce) {
       .scene .beam, .scene .glow { animation: none; }
     }
@@ -606,7 +622,8 @@
   <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="links.html" aria-label="Sulphiker Sayudheen, back to homepage">Sulphiker<span>.</span></a>
-      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Menu</button>
+      <div class="lang" role="group" aria-label="Language / Sprache"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button></div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> <span>Menu</span></button>
       <div class="nav-links" id="menu">
         <a href="links.html">← Homepage</a>
         <a href="#ai-projects">AI Projects</a>
@@ -626,7 +643,7 @@
         <div class="badge">Based in Berlin • Open to opportunities in Germany</div>
         <h1>Hello, I'm <span class="gradient">Sulphiker Sayudheen</span></h1>
         <p class="headline">Operations Manager who builds and uses AI assistants to make daily work easier</p>
-        <p class="lead">
+        <p class="lead" id="lead">
           I bring <mark>team leadership</mark>, <mark>shift planning</mark> and <mark>KPI tracking</mark> from hospitality
           and logistics, and turn that experience into AI tools, Power BI dashboards and <mark>data analysis</mark> projects.
         </p>
@@ -961,7 +978,6 @@
       $id('m3').href = 'https://outlook.office.com/mail/deeplink/compose?to=' + e(to) + '&subject=' + su + '&body=' + bo;
       document.querySelectorAll('[data-ml]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ml === l));
     }
-    setMail('en');
     document.querySelectorAll('[data-ml]').forEach(b => b.addEventListener('click', () => setMail(b.dataset.ml)));
     document.querySelectorAll('[data-mail]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); dlg.showModal(); }));
     $id('mailX').addEventListener('click', () => dlg.close());
@@ -970,9 +986,202 @@
       const x = (ml === 'de' ? 'An: ' : 'To: ') + to + '\n' + (ml === 'de' ? 'Betreff: ' : 'Subject: ') + MAIL[ml][0] + '\n\n' + MAIL[ml][1];
       const n = $id('m4').querySelector('small'); let ok = true;
       try { await navigator.clipboard.writeText(x); } catch (_) { ok = false; }
-      n.textContent = ok ? 'Copied ✓ Now paste it into your email' : 'Copying did not work. My address: ' + to;
-      clearTimeout(c4); c4 = setTimeout(() => n.textContent = 'Copies address and message', 5000);
+      n.textContent = ok ? tr('Copied ✓ Now paste it into your email') : tr('Copying did not work. My address:') + ' ' + to;
+      clearTimeout(c4); c4 = setTimeout(() => n.textContent = tr('Copies address and message'), 5000);
     });
+
+    /* ===== English / German: every text below is looked up by its English wording ===== */
+    const DE = {
+"← Homepage": "← Startseite",
+"AI Projects": "KI-Projekte",
+"Data Projects": "Datenprojekte",
+"Experience": "Erfahrung",
+"Skills": "Kenntnisse",
+"Education": "Ausbildung",
+"Contact": "Kontakt",
+"Menu": "Menü",
+"Based in Berlin • Open to opportunities in Germany": "In Berlin • Offen für Stellen in ganz Deutschland",
+"Hello, I'm": "Hallo, ich bin",
+"Operations Manager who builds and uses AI assistants to make daily work easier": "Betriebsleiter, der KI-Assistenten baut und nutzt, um den Arbeitsalltag zu erleichtern",
+"See My AI Projects": "Meine KI-Projekte",
+"▶ Watch My Intro": "▶ Kurzvideo ansehen",
+"Email": "E-Mail",
+"Master of Business Administration & Big Data Management": "Master of Business Administration & Big Data Management",
+"IU International University of Applied Sciences, Berlin, Germany": "IU Internationale Hochschule, Berlin",
+"Master of Business Administration, with Distinction": "Master of Business Administration, Abschluss mit Auszeichnung (Distinction)",
+"London South Bank University, UK": "London South Bank University, Großbritannien",
+"AI & Automation Projects": "KI- & Automatisierungsprojekte",
+"I learn new technology by building with it. These two tools are made for everyday problems in hiring and shift planning: the AI does the first, repetitive part of the work, and a person makes the decision.": "Neue Technik lerne ich, indem ich damit etwas baue. Diese beiden Tools sind für alltägliche Probleme in der Personalauswahl und der Schichtplanung gemacht: Die KI übernimmt den ersten, sich wiederholenden Teil der Arbeit, und ein Mensch entscheidet.",
+"Working demo • For HR and recruiters": "Demo zum Ausprobieren • Für HR und Recruiting",
+"AI Hiring Assistant": "KI-Assistent für Bewerbungen",
+"One job ad can bring in hundreds of applications. This web app helps recruiters save time on the first check: it compares up to 20 CVs at a time with the job and suggests a shortlist.": "Auf eine Stellenanzeige können Hunderte Bewerbungen kommen. Diese Web-App hilft Recruitern, bei der ersten Durchsicht Zeit zu sparen: Sie vergleicht bis zu 20 Lebensläufe auf einmal mit der Stelle und schlägt eine Vorauswahl vor.",
+"Clear reasons:": "Klare Gründe:",
+"a score out of 100, strengths, gaps and evidence from the CV": "bis zu 100 Punkte, Stärken, Lücken und Belege aus dem Lebenslauf",
+"Interview help:": "Hilfe fürs Gespräch:",
+"three questions for each candidate": "drei Fragen für jede Person",
+"Fairness rules:": "Faire Regeln:",
+"the AI is told to judge only job-related facts, not age, gender or nationality": "Die KI soll nur berufliche Fakten bewerten, nicht Alter, Geschlecht oder Nationalität",
+"AI-Assisted Coding (Claude)": "Programmieren mit KI (Claude)",
+"Try the live demo": "Live-Demo testen",
+"No sign-up or API key needed for the demo. The demo and the video use invented people and prepared sample results.": "Für die Demo brauchen Sie keine Anmeldung und keinen API-Schlüssel. Demo und Video zeigen erfundene Personen und vorbereitete Beispielergebnisse. Das Video ist auf Englisch.",
+"In progress • Be10x AI Hackathon": "In Arbeit • Be10x KI-Hackathon",
+"When someone calls in sick, a shift lead has to find cover fast. I plan shifts myself, so I know this problem well. I'm building an AI assistant for warehouse teams that takes over the first steps. This is how it is planned to work:": "Wenn sich jemand krankmeldet, braucht die Schichtleitung schnell Ersatz. Ich plane selbst Schichten und kenne das Problem gut. Deshalb baue ich einen KI-Assistenten für Lagerteams, der die ersten Schritte übernimmt. So soll er arbeiten:",
+"Message": "Nachricht",
+"A team member reports an absence by chat message.": "Ein Teammitglied meldet sich per Chat-Nachricht ab.",
+"Understand": "Verstehen",
+"The AI reads who is absent and when, and asks if something is unclear.": "Die KI erkennt, wer wann fehlt, und fragt nach, wenn etwas unklar ist.",
+"Suggest": "Vorschlagen",
+"It checks the shift plan and suggests cover.": "Sie prüft den Schichtplan und schlägt eine Vertretung vor.",
+"Approve": "Freigeben",
+"The manager decides, and then the plan is updated.": "Die Leitung entscheidet, danach wird der Plan aktualisiert.",
+"Human Approval": "Freigabe durch Menschen",
+"Demo video and link will follow in January 2027. Built with sample data only.": "Demo-Video und Link folgen im Januar 2027. Nur mit Beispieldaten gebaut.",
+"Questions from daily operations, answered with data. The dashboard comes with its project files on GitHub and a video walkthrough on YouTube.": "Fragen aus dem Arbeitsalltag, mit Daten beantwortet. Zum Dashboard gibt es die Projektdateien auf GitHub und ein Erklärvideo auf YouTube.",
+"Featured project • Power BI": "Ausgewähltes Projekt • Power BI",
+"Shift-Staffing Dashboard": "Dashboard zur Schichtbesetzung",
+"Which shifts are understaffed, and why? As a shift leader I had this problem every week. I built this dashboard on 1,092 shifts across 4 departments (3 months), using Power Query and DAX. It found a staffing rate of 86%, 500 understaffed shifts and the Friday night shift as the weakest slot. All data is realistic sample data, not employer data.": "Welche Schichten sind unterbesetzt, und warum? Als Schichtleiter hatte ich dieses Problem jede Woche. Das Dashboard wertet 1.092 Schichten in 4 Abteilungen über 3 Monate aus, gebaut mit Power Query und DAX. Das Ergebnis: 86 % Besetzung, 500 unterbesetzte Schichten, und am schwächsten war die Nachtschicht am Freitag. Alle Zahlen sind realistische Beispieldaten, keine Daten eines Arbeitgebers.",
+"KPI Cards & Heatmap": "KPI-Karten & Heatmap",
+"Workforce Planning": "Personalplanung",
+"Watch on YouTube": "Auf YouTube ansehen",
+"Project files on GitHub": "Projektdateien auf GitHub",
+"Machine learning • MBA thesis": "Machine Learning • MBA-Abschlussarbeit",
+"Customer Sentiment Analysis for Retail Sales": "Analyse der Kundenstimmung im Einzelhandel",
+"Machine learning models that classify social media customer sentiment, used to find ways to improve retail sales performance.": "Machine-Learning-Modelle, die die Stimmung von Kunden in sozialen Medien einordnen, um Wege zu besseren Verkaufszahlen im Einzelhandel zu finden.",
+"YouTube channel": "YouTube-Kanal",
+"My channel about moving from operations into data while working full-time. I build the projects step by step and explain them in simple English, with German subtitles.": "Mein Kanal über den Weg von der Betriebsleitung in die Datenanalyse, neben dem Vollzeitjob. Ich baue die Projekte Schritt für Schritt und erkläre sie in einfachem Englisch, mit deutschen Untertiteln.",
+"Visit channel": "Kanal besuchen",
+"Operations, logistics and hospitality in Germany, plus an earlier career in sales and public service in India.": "Betriebsleitung, Logistik und Hotellerie in Deutschland, davor Vertrieb und öffentlicher Dienst in Indien.",
+"Operations Manager (Betriebsleiter) — Malou Gastro GmbH": "Betriebsleiter — Malou Gastro GmbH",
+"Berlin • Aug 2025 – Present": "Berlin • Aug. 2025 – heute",
+"Lead and coordinate 30–40 staff across multiple companies; plan staff deployment and schedules.": "Führung und Koordination von 30–40 Mitarbeitenden in mehreren Betrieben, Personaleinsatz- und Schichtplanung.",
+"Track and analyze KPIs (revenue, cost, inventory) to identify inefficiencies.": "Auswertung von Kennzahlen (Umsatz, Kosten, Bestand), um Schwachstellen zu erkennen.",
+"Use budget and demand forecasts to guide resource planning and purchasing.": "Budget- und Bedarfsprognosen als Grundlage für Personalplanung und Einkauf.",
+"Manage procurement, suppliers, inventory, hygiene and quality standards.": "Verantwortung für Einkauf, Lieferanten, Bestand sowie Hygiene- und Qualitätsstandards.",
+"Associate — Amazon": "Mitarbeiter Logistik — Amazon",
+"Berlin • Nov 2024 – Jul 2025": "Berlin • Nov. 2024 – Juli 2025",
+"Coordinated picking, sorting and dispatch in a high-volume environment to meet strict delivery targets.": "Koordination von Kommissionierung, Sortierung und Versand bei hohem Volumen und engen Lieferzielen.",
+"Helped supervisors track productivity and error rates, contributing to a 10% efficiency gain.": "Unterstützung der Vorgesetzten bei der Auswertung von Produktivität und Fehlerquoten, Beitrag zu 10 % mehr Effizienz.",
+"Data Science Intern — SkillCraft Technology": "Praktikant Data Science — SkillCraft Technology",
+"Remote • Nov 2024 – Dec 2024": "Remote • Nov. 2024 – Dez. 2024",
+"Hands-on practice with general data workflows: cleaning, analysis and visualization.": "Praktische Arbeit mit Daten: Bereinigung, Analyse und Visualisierung.",
+"Supervisor — 3B Dienstleistung Leipzig GmbH (Park Inn Hotel, Alexanderplatz)": "Supervisor — 3B Dienstleistung Leipzig GmbH (Hotel Park Inn, Alexanderplatz)",
+"Berlin • Aug 2024 – Nov 2024": "Berlin • Aug. 2024 – Nov. 2024",
+"Supervised daily operations for a cross-functional team, with briefings and coaching.": "Leitung des Tagesgeschäfts für ein bereichsübergreifendes Team, mit Briefings und Einarbeitung.",
+"Planned shifts and workforce using data for better resource use.": "Datenbasierte Schicht- und Personalplanung für einen besseren Einsatz des Teams.",
+"Earlier experience — India": "Frühere Stationen — Indien",
+"Civil Police Officer": "Polizeibeamter",
+", Kerala Police (2017–2023): investigations incl. fraud cases, reporting, record keeping and training sessions.": ", Kerala Police (2017–2023): Ermittlungen, auch in Betrugsfällen, Berichte, Aktenführung und Schulungen.",
+"Senior Sales Officer": "Senior-Vertriebsmitarbeiter",
+", QRS Marketing Pvt Ltd (Philips Decorative Luminaires) (2014–2016): built a sales channel from zero to 40+ retail outlets; lighting consultant for premium clients.": ", QRS Marketing Pvt Ltd (Philips Decorative Luminaires) (2014–2016): Aufbau eines Vertriebskanals von null auf über 40 Verkaufsstellen, Lichtberatung für Premiumkunden.",
+"Sales Advisor": "Verkaufsberater",
+", Concorde Motors (Tata Motors) (2012–2013): customer advice, CRM documentation and sales closing.": ", Concorde Motors (Tata Motors) (2012–2013): Kundenberatung, CRM-Dokumentation und Verkaufsabschluss.",
+"Strengths & Skills": "Stärken & Kenntnisse",
+"Team Leadership": "Teamführung",
+"Leading and coordinating 30–40 staff across multiple companies.": "Führung und Koordination von 30–40 Mitarbeitenden in mehreren Betrieben.",
+"Shift Planning": "Schichtplanung",
+"Staff deployment and schedules, guided by budget and demand forecasts.": "Personaleinsatz und Dienstpläne auf Basis von Budget- und Bedarfsprognosen.",
+"KPIs & Improvement": "KPIs & Verbesserung",
+"Tracking revenue, cost and inventory to find what can run better.": "Umsatz, Kosten und Bestand im Blick, um zu sehen, was besser laufen kann.",
+"Logistics & Supply Chain": "Logistik & Supply Chain",
+"High-volume picking, sorting and dispatch at Amazon; inventory and purchasing.": "Kommissionierung, Sortierung und Versand bei Amazon, dazu Bestand und Einkauf.",
+"Data Analysis": "Datenanalyse",
+"Power BI with DAX, SQL and Python (learning), plus an MBA in Big Data Management.": "Power BI mit DAX, SQL und Python (im Aufbau), dazu ein MBA in Big Data Management.",
+"Operations": "Betriebsleitung",
+"Operations Management": "Operations Management",
+"Process Optimization": "Prozessoptimierung",
+"Quality & Workplace Safety": "Qualität & Arbeitssicherheit",
+"Inventory Management": "Bestandsmanagement",
+"Supplier Coordination": "Lieferantensteuerung",
+"Stakeholder Communication": "Stakeholder-Kommunikation",
+"Data & AI": "Daten & KI",
+"Advanced Excel": "Excel (fortgeschritten)",
+"Python (learning)": "Python (im Aufbau)",
+"Tools & Languages": "Tools & Sprachen",
+"MS Office & Teams": "MS Office & Teams",
+"English C1": "Englisch C1",
+"German B1": "Deutsch B1",
+"AI Agents & Automation": "KI-Agenten & Automatisierung",
+"· training topics, AI Career Accelerator (Be10x)": "· Themen meiner Weiterbildung, AI Career Accelerator (Be10x)",
+"Workflow Automation": "Workflow-Automatisierung",
+"AI Agents (CrewAI, LangGraph)": "KI-Agenten (CrewAI, LangGraph)",
+"LangChain, RAG & MCP": "LangChain, RAG & MCP",
+"AI-Assisted Coding (Claude, Cursor)": "Programmieren mit KI (Claude, Cursor)",
+"Education & Certificates": "Ausbildung & Zertifikate",
+"Click \"View certificate\" to open the document.": "Mit „Zertifikat ansehen“ öffnen Sie das Dokument.",
+"View certificate": "Zertifikat ansehen",
+"IU International University, Berlin • 2023 – 2025": "IU Internationale Hochschule, Berlin • 2023 – 2025",
+"MBA Dual Degree, awarded with Distinction": "MBA Dual Degree, Abschluss mit Auszeichnung (Distinction)",
+"London South Bank University (LSBU), UK • 2023 – 2026": "London South Bank University (LSBU), Großbritannien • 2023 – 2026",
+"Bachelor of Commerce with Computer Applications": "Bachelor of Commerce (Computer Applications)",
+"University of Kerala, India • 2009 – 2013": "University of Kerala, Indien • 2009 – 2013",
+"Further Training & Language": "Weiterbildung & Sprache",
+"AI Career Accelerator Program": "AI Career Accelerator (Weiterbildung)",
+"Be10x • 2026 (ongoing) – Python, SQL, workflow automation, AI agents, AI dashboards": "Be10x • 2026 (laufend) – Python, SQL, Workflow-Automatisierung, KI-Agenten, KI-Dashboards",
+"Python Using AI Workshop": "Workshop: Python mit KI",
+"AI Workshop & Tools": "Workshop: KI & Tools",
+"German B1 – Integration Course": "Deutsch B1 – Integrationskurs",
+"VHS City West Berlin • now learning towards B2": "VHS City West Berlin • lerne jetzt für B2",
+"Meet Me in 1 Minute": "Kurz vorgestellt in 1 Minute",
+"In German, with English subtitles": "Auf Deutsch, mit englischen Untertiteln",
+"About me": "Über mich",
+"I run daily operations, and I use data and AI to make them better. I know the problems of a busy shift from my own work, and I build tools to solve them.": "Ich leite das Tagesgeschäft und nutze Daten und KI, um es zu verbessern. Die Probleme einer vollen Schicht kenne ich aus meiner eigenen Arbeit, und ich baue Tools, um sie zu lösen.",
+"I learn step by step, next to my full-time job, and share my projects openly on GitHub and YouTube.": "Ich lerne Schritt für Schritt neben meinem Vollzeitjob und teile meine Projekte offen auf GitHub und YouTube.",
+"Open to full-time roles in Berlin or anywhere in Germany: Operations Analyst, BI / Data Analyst, Operations Coordinator, and Shift or Team Lead.": "Offen für Vollzeitstellen in Berlin oder überall in Deutschland: Operations Analyst, BI / Data Analyst, Operations Coordinator sowie Schicht- oder Teamleitung.",
+"Let's connect": "Kontakt aufnehmen",
+"Berlin, Germany • open to relocation": "Berlin • umzugsbereit",
+"Write me an email": "E-Mail schreiben",
+"Back to homepage": "Zurück zur Startseite",
+"A ready-made message opens. You only add your details.": "Eine fertige Nachricht öffnet sich. Sie ergänzen nur Ihre Angaben.",
+"Language of the message": "Sprache der Nachricht",
+"Write with": "Schreiben mit",
+"My email program": "Mein E-Mail-Programm",
+"Other (GMX, Web.de …)": "Andere (GMX, Web.de …)",
+"Copies address and message": "Kopiert Adresse und Nachricht",
+"Copied ✓ Now paste it into your email": "Kopiert ✓ Jetzt in Ihre E-Mail einfügen",
+"Copying did not work. My address:": "Kopieren hat nicht geklappt. Meine Adresse:",
+"Close": "Schließen",
+"Sulphiker Sayudheen portrait": "Porträt von Sulphiker Sayudheen",
+"Sulphiker Sayudheen, back to homepage": "Sulphiker Sayudheen, zurück zur Startseite",
+"Video introduction of Sulphiker Sayudheen (German)": "Videovorstellung von Sulphiker Sayudheen (Deutsch)",
+"AI Hiring Assistant, demo video in English with captions": "KI-Assistent für Bewerbungen, Demo-Video auf Englisch mit Untertiteln",
+"Power BI Shift-Staffing Dashboard – video walkthrough": "Power-BI-Dashboard zur Schichtbesetzung – Erklärvideo"
+};
+    const LEAD = { en: $id('lead').innerHTML, de: "Ich bringe <mark>Teamführung</mark>, <mark>Schichtplanung</mark> und Erfahrung mit <mark>Kennzahlen</mark> aus Hotellerie, Gastronomie und Logistik mit und mache daraus KI-Tools, Power-BI-Dashboards und Projekte in der <mark>Datenanalyse</mark>." };
+    const norm = x => x.replace(/\s+/g, ' ').trim(), texts = [], attrs = [], docTitle = document.title;
+    let lang = 'en';
+    const tr = x => lang === 'de' && DE[x] || x;
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, n =>
+      n.parentElement.closest('script,.scene,#lead,.lang,.ml') || !norm(n.data) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+    while (walk.nextNode()) { const n = walk.currentNode; texts.push([n, n.data, norm(n.data)]); }
+    for (const a of ['aria-label', 'alt', 'title']) document.querySelectorAll('body [' + a + ']').forEach(e => attrs.push([e, a, e.getAttribute(a)]));
+    function setLang(l, save) {
+      lang = l; document.documentElement.lang = l;
+      document.title = l === 'de' ? 'Sulphiker Sayudheen | Portfolio (Deutsch)' : docTitle;
+      for (const [n, raw, key] of texts) if (n.isConnected) n.data = l === 'de' && DE[key] ? raw.replace(/\S[\s\S]*\S|\S/, () => DE[key]) : raw;
+      attrs.forEach(([e, a, v]) => e.setAttribute(a, tr(v)));
+      $id('lead').innerHTML = LEAD[l];
+      document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+      document.querySelectorAll('a[href]').forEach(a => {
+        const h = a.getAttribute('href'); if (!/^(links\.html|ai-hiring-assistant\/)/.test(h)) return;
+        a.setAttribute('href', h.replace(/[?#].*/, '') + '?lang=' + l);
+      });
+      const yt = document.querySelector('iframe[src*="youtube"]'), src = 'https://www.youtube-nocookie.com/embed/vYlWw1bHjkc' + (l === 'de' ? '?hl=de&cc_lang_pref=de&cc_load_policy=1' : '');
+      if (yt && yt.getAttribute('src') !== src) yt.src = src;
+      setMail(l);
+      if (save) {
+        try { localStorage.setItem('lang', l); } catch (_) {}
+        const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); try { history.replaceState(null, '', u); } catch (_) {} }
+      }
+    }
+    const saved = () => { try { return localStorage.getItem('lang'); } catch (_) { return null; } };
+    const okLang = l => l === 'de' || l === 'en';
+    document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+    // the language chosen on the homepage comes along in the link; otherwise the last choice, then the browser language
+    const asked = new URLSearchParams(location.search).get('lang');
+    if (okLang(asked)) setLang(asked, true);
+    else setLang(okLang(saved()) ? saved() : /^de/i.test(navigator.language || '') ? 'de' : 'en', false);
+    addEventListener('pageshow', e => { if (e.persisted && okLang(saved()) && saved() !== lang) setLang(saved(), true); });
+    if (location.hash) addEventListener('load', () => { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); });
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
