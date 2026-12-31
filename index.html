@@ -421,6 +421,17 @@
     .card.kw h3 { font-size: 17px; color: var(--accent); }
     .kw p { margin: 0; font-size: 14px; }
     mark { background: none; color: #fff; font: inherit; }
+    .video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .points { margin: 14px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.65; }
+    .points strong { color: var(--text); }
+    .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .tag.progress { color: #fcd34d; }
+    .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 4px; padding: 0; }
+    .steps li { counter-increment: s; padding: 16px; border-radius: 16px; border: 1px solid var(--card-border); background: rgba(8, 18, 42, .45); color: var(--muted); font-size: 15px; line-height: 1.55; }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 10px; border-radius: 9px; background: rgba(125, 211, 252, .16); color: var(--accent); font-weight: 800; font-size: 14px; }
+    .steps strong { display: block; color: var(--text); margin-bottom: 3px; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
     .cta.small { margin-top: 18px; gap: 10px; }
     .cta.small .btn { padding: 10px 16px; font-size: 14px; }
     .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
@@ -543,6 +554,7 @@
         <a href="#intro-video">Video</a>
         <a href="#strengths">Strengths</a>
         <a href="#about">About</a>
+        <a href="#ai-projects">AI Projects</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
@@ -566,7 +578,8 @@
         </p>
         <div class="cta">
           <a class="btn primary" href="#intro-video">&#9654; Watch My Intro</a>
-          <a class="btn" href="#projects">See My Projects</a>
+          <a class="btn" href="#ai-projects">See My AI Projects</a>
+          <a class="btn" href="#projects">Data Projects</a>
           <a class="btn" href="mailto:sulphiker.s@gmail.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/sulphikersayudheen" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
@@ -641,6 +654,69 @@
           <h3>Data Automation &amp; AI</h3>
           <p class="muted">Power BI dashboards, SQL, Python, data automation with Power Query and AI-assisted workflows. MBA in Big Data Management, plus the AI Career Accelerator program (Be10x), where I work with these automation tools: Claude, Cursor, CrewAI, LangChain, LangGraph, RAG and MCP.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="ai-projects">
+      <h2 class="section-title">AI &amp; Automation Projects</h2>
+      <p class="section-sub">
+        I learn new technology by building with it. These two tools solve everyday problems in hiring and
+        shift planning: the AI does the first, repetitive part of the work, and a person makes the decision.
+      </p>
+
+      <div class="card reveal project-feature" id="ai-hiring-assistant">
+        <div class="video-wrap">
+          <video controls playsinline preload="none" poster="video/ai-hiring-assistant-poster.jpg" aria-label="AI Hiring Assistant, demo video in English with captions">
+            <source src="video/ai-hiring-assistant-demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div>
+          <span class="tag">Working demo • For HR and recruiters</span>
+          <h3>AI Hiring Assistant</h3>
+          <p class="muted">
+            One job ad can bring in hundreds of applications. This web app helps recruiters save time on the
+            first check: it compares up to 20 CVs at a time with the job and suggests a shortlist.
+          </p>
+          <ul class="points">
+            <li><strong>Clear reasons:</strong> a score out of 100, strengths, gaps and evidence from the CV</li>
+            <li><strong>Interview help:</strong> three questions for each candidate</li>
+            <li><strong>Fairness rules:</strong> the AI is told to judge only job-related facts, not age, gender or nationality</li>
+          </ul>
+          <div class="pill-wrap">
+            <span class="pill">Google Gemini API</span>
+            <span class="pill">Prompt Engineering</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">AI-Assisted Coding (Claude)</span>
+          </div>
+          <div class="cta small">
+            <a class="btn primary" href="ai-hiring-assistant/" target="_blank" rel="noopener">Try the live demo</a>
+          </div>
+          <p class="note">No sign-up or API key needed for the demo. The demo and the video use invented people and prepared sample results.</p>
+        </div>
+      </div>
+
+      <div class="card reveal" id="shift-operations-analyst" style="margin-top:18px">
+        <span class="tag progress">In progress • Be10x AI Hackathon</span>
+        <h3>Shift Operations Analyst</h3>
+        <p class="muted">
+          When someone calls in sick, a shift lead has to find cover fast. I plan shifts myself, so I know this problem well.
+          I'm building an AI assistant for warehouse teams that takes over the first steps. This is how it is planned to work:
+        </p>
+        <ol class="steps">
+          <li><strong>Message</strong>A team member reports an absence by chat message.</li>
+          <li><strong>Understand</strong>The AI reads who is absent and when, and asks if something is unclear.</li>
+          <li><strong>Suggest</strong>It checks the shift plan and suggests cover.</li>
+          <li><strong>Approve</strong>The manager decides, and then the plan is updated.</li>
+        </ol>
+        <div class="pill-wrap">
+          <span class="pill">n8n</span>
+          <span class="pill">Google Gemini</span>
+          <span class="pill">Telegram</span>
+          <span class="pill">Google Sheets</span>
+          <span class="pill">Human Approval</span>
+        </div>
+        <!-- When the project is finished: replace this note with the demo video and link. -->
+        <p class="note">Demo video and link will follow in January 2027. Built with sample data only.</p>
       </div>
     </section>
 
