@@ -146,6 +146,43 @@ body.video-focus .info,body.leaving .info{opacity:0;transform:translateY(40px)}
 .info .go a.main{padding:8px 14px;border-radius:10px;border:1px solid rgba(125,211,252,.55);background:rgba(125,211,252,.14);color:#eaf6ff;text-decoration:none}
 .info .go a.main:hover{background:rgba(125,211,252,.26)}
 .info .go a:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+.headline{max-width:30em;margin:0 auto 14px;font-size:clamp(18px,1.9vw,24px);line-height:1.4;color:#7dd3fc;font-weight:600;text-wrap:balance}
+.lang{position:absolute;top:0;right:0;z-index:5;display:flex;padding:4px;border-radius:999px;background:rgba(12,26,56,.7);border:1px solid rgba(148,197,255,.28);box-shadow:0 10px 26px rgba(0,6,20,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.lang button{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 15px;border:0;border-radius:999px;background:none;color:#a9bad8;font:600 14px Inter,"Segoe UI",system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.lang button:hover{color:#fff}
+.lang .tick{width:0;overflow:hidden;opacity:0;transform:scale(.3);transition:width .25s,opacity .25s,transform .3s}
+.lang [aria-pressed=true]{background:linear-gradient(180deg,#a5e3ff,#6cc8f5);color:#06142b;box-shadow:0 0 20px rgba(56,189,248,.4)}
+.lang [aria-pressed=true]:hover{color:#06142b}
+.lang [aria-pressed=true] .tick{width:13px;opacity:1;transform:none}
+body.video-focus .lang,body.leaving .lang{opacity:0;pointer-events:none}
+.info li{position:relative;padding:20px 22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.info li:hover{transform:translateY(-4px);border-color:rgba(125,211,252,.6);box-shadow:0 16px 34px rgba(0,6,20,.5),0 0 28px rgba(56,189,248,.18)}
+.info h2{font-size:18px}.info .brief{font-size:15px}
+.more{margin-top:auto;padding:14px 0 0;border:0;background:none;text-align:left;color:#7dd3fc;font:600 15px Inter,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+.more::after{content:"";position:absolute;inset:0;border-radius:16px}
+.info li:hover .more{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}.more:focus-visible{outline:none}.more:focus-visible::after{outline:2px solid #7dd3fc;outline-offset:3px}
+dialog{width:min(720px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;padding:32px 34px;border-radius:20px;border:1px solid rgba(148,197,255,.32);background:#0b1833;color:#c3d0e8;font-size:16px;line-height:1.6;box-shadow:0 40px 100px rgba(0,4,16,.8)}
+dialog::backdrop{background:rgba(3,8,20,.74);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+dialog h2{margin:0 44px 8px 0;font-size:26px;line-height:1.25;color:#fff}
+dialog h3{margin:26px 0 6px;font-size:18px;color:#fff}
+dialog p{margin:8px 0 0}dialog ul{margin:10px 0 0;padding-left:20px}dialog li{margin:5px 0}dialog b{color:#fff}
+dialog .for{margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(125,211,252,.1);color:#e3f3ff}
+dialog video{display:block;width:100%;aspect-ratio:16/9;margin-top:16px;border-radius:12px;background:#e9eff7}
+dialog .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+dialog .go a{padding:11px 18px;border-radius:11px;border:1px solid rgba(125,211,252,.5);color:#eaf6ff;font-weight:600;text-decoration:none}
+dialog .go a:hover{background:rgba(125,211,252,.16)}dialog .go a.main{background:#7dd3fc;border-color:#7dd3fc;color:#06142b}dialog .go a.main:hover{background:#a5e3ff}
+dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
+.x{position:absolute;top:18px;right:18px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(148,197,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}.x:hover{background:rgba(148,197,255,.28)}
+/* letters that grow under the cursor */
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block;transition:transform .16s ease-out;transform-origin:50% 75%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lbtn .z,.info .z{position:relative}
+@media (max-width:980px){.lang{position:relative;width:max-content;margin:0 auto 20px}dialog{padding:26px 20px}dialog h2{font-size:22px}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.info li,.lang *{transition:none}.info li:hover{transform:none}}
 </style></head><body>
 <div class="scene" aria-hidden="true">
   <div class="sky"></div><div class="grid-lines"></div>
@@ -154,43 +191,39 @@ body.video-focus .info,body.leaving .info{opacity:0;transform:translateY(40px)}
   <canvas id="net"></canvas><div class="vignette"></div>
 </div>
 <main class="wrap">
+  <div class="lang ease" role="group" aria-label="Language / Sprache">
+    <button type="button" data-lang="en" aria-pressed="true" lang="en"><span class="tick" aria-hidden="true">&#10003;</span>English</button>
+    <button type="button" data-lang="de" aria-pressed="false" lang="de"><span class="tick" aria-hidden="true">&#10003;</span>Deutsch</button>
+  </div>
   <header class="head ease">
-    <h1>Sulphiker Sayudheen</h1>
-    <p class="tagline">Operations + Data + AI + Automation</p>
-    <p class="sub">Connect with me</p>
+    <h1 class="z">Sulphiker Sayudheen</h1>
+    <p class="headline z" data-t="headline">Operations Manager who builds and uses AI assistants to make daily work easier</p>
+    <p class="sub"><span class="z" data-t="connect">Connect with me</span></p>
   </header>
   <section class="row">
     <nav class="links">
-      <a class="lbtn ease l1" href="https://sulphikersayudheen.github.io/portfolio/">Portfolio<small>Projects and certificates</small><span class="arr">&rarr;</span></a>
-      <a class="lbtn ease l2" href="https://www.linkedin.com/in/sulphikersayudheen">LinkedIn<small>Professional profile</small><span class="arr">&rarr;</span></a>
-      <a class="lbtn ease l3" href="https://www.youtube.com/@ShiftToData">YouTube<small>Data projects explained</small><span class="arr">&rarr;</span></a>
+      <a class="lbtn ease l1" href="https://sulphikersayudheen.github.io/portfolio/"><span class="z">Portfolio</span><small class="z" data-t="b1">Projects and certificates</small><span class="arr">&rarr;</span></a>
+      <a class="lbtn ease l2" href="https://www.linkedin.com/in/sulphikersayudheen"><span class="z">LinkedIn</span><small class="z" data-t="b2">Professional profile</small><span class="arr">&rarr;</span></a>
+      <a class="lbtn ease l3" href="https://www.youtube.com/@ShiftToData"><span class="z">YouTube</span><small class="z" data-t="b3">Data projects explained</small><span class="arr">&rarr;</span></a>
     </nav>
     <div class="vidbox ease">
       <div class="vid ease" id="vid">
         <video id="intro" controls playsinline preload="metadata" poster="video/intro-poster.jpg" aria-label="Video introduction (German, English subtitles)"><source src="video/intro-v2.mp4" type="video/mp4"></video>
       </div>
-      <p class="vcap ease">&#9654; Kurz vorgestellt &ndash; 1 Minute &middot; English subtitles</p>
+      <p class="vcap ease" data-t="vcap">&#9654; Meet me in 1 minute &middot; in German, with English subtitles</p>
     </div>
   </section>
-  <section class="info ease" aria-label="What I do">
+  <section class="info ease" aria-label="What I do" data-ta="what">
     <ul>
-      <li><h2>Operations</h2>I run daily operations and know the work from the inside.
-        <span class="pt"><b>Now:</b> leading 30&ndash;40 staff in Berlin, with shift planning, ordering and inventory</span>
-        <span class="pt"><b>Background:</b> Amazon logistics, hotel team lead and two MBAs, one in Big Data Management</span>
-        <span class="go"><a class="main" href="./#experience">See my experience &rarr;</a></span></li>
-      <li><h2>AI &amp; Automation</h2>I build AI tools for real work problems.
-        <span class="pt"><b>Live:</b> an assistant built to save HR time when shortlisting CVs</span>
-        <span class="pt"><b>In progress:</b> an AI agent that helps find cover when staff call in sick</span>
-        <span class="go"><a class="main" href="ai-hiring-assistant/">Try the live demo &rarr;</a><a href="./#ai-projects">See both projects</a></span></li>
-      <li><h2>Data &amp; Dashboards</h2>I turn daily numbers into clear decisions.
-        <span class="pt"><b>Example:</b> my Power BI dashboard checks 1,092 sample shifts and shows where staff are missing</span>
-        <span class="pt"><b>Tools:</b> Power BI, DAX, Power Query, SQL, Excel. Learning Python</span>
-        <span class="go"><a class="main" href="./#projects">See the dashboard &rarr;</a></span></li>
+      <li><h2 class="z" data-t="oh">Operations</h2><span class="brief z" data-t="op">I lead 30–40 staff in Berlin and keep daily work running.</span><button type="button" class="more" data-open="o" aria-haspopup="dialog"><span data-t="oa">What I do</span> <span aria-hidden="true">&rarr;</span></button></li>
+      <li><h2 class="z" data-t="ah">AI &amp; Automation</h2><span class="brief z" data-t="ap">I build AI assistants that take over routine work.</span><button type="button" class="more" data-open="a" aria-haspopup="dialog"><span data-t="aa">See them and try one</span> <span aria-hidden="true">&rarr;</span></button></li>
+      <li><h2 class="z" data-t="dh">Data &amp; Dashboards</h2><span class="brief z" data-t="dp">I turn daily numbers into clear decisions.</span><button type="button" class="more" data-open="d" aria-haspopup="dialog"><span data-t="da">See an example</span> <span aria-hidden="true">&rarr;</span></button></li>
     </ul>
-    <p><strong>Key strengths:</strong> Team leadership &middot; Process improvement &middot; KPI tracking &middot; Data analysis &middot; Stakeholder communication &middot; Cross-functional collaboration &middot; Logistics &amp; supply chain &middot; Excel &amp; MS Office</p>
-    <p>Open to Operations Analyst, BI / Data Analyst and Team Lead roles in Germany.</p>
+    <p><strong data-t="ksh">Key strengths:</strong> <span class="z" data-t="ks">Team leadership · Process improvement · KPI tracking · Data analysis · Stakeholder communication · Logistics &amp; supply chain · Excel &amp; MS Office</span></p>
+    <p class="z" data-t="open">Open to Operations, Data and Team Lead roles in Germany · English C1, German B1</p>
   </section>
 </main>
+<dialog id="dlg" aria-labelledby="dlgh"><button type="button" class="x" id="dlgx" aria-label="Close">&times;</button><div id="dlgb"></div></dialog>
 <button class="back" id="back" type="button">&#8592; Show links</button>
 <script>
 (function(){
@@ -283,4 +316,112 @@ body.video-focus .info,body.leaving .info{opacity:0;transform:translateY(40px)}
   </script>
 
 
+<script>
+/* ===== language + details + letter zoom ===== */
+(function(){
+const P='https://sulphikersayudheen.github.io/portfolio/';
+const T={
+en:{title:'Sulphiker Sayudheen | Operations Manager who builds AI assistants',headline:'Operations Manager who builds and uses AI assistants to make daily work easier',connect:'Connect with me',b1:'Projects and certificates',b2:'Professional profile',b3:'Data projects explained',vcap:'▶ Meet me in 1 minute · in German, with English subtitles',back:'← Show links',what:'What I do',close:'Close',
+oh:'Operations',op:'I lead 30–40 staff in Berlin and keep daily work running.',oa:'What I do',
+ah:'AI & Automation',ap:'I build AI assistants that take over routine work.',aa:'See them and try one',
+dh:'Data & Dashboards',dp:'I turn daily numbers into clear decisions.',da:'See an example',
+ksh:'Key strengths:',ks:'Team leadership · Process improvement · KPI tracking · Data analysis · Stakeholder communication · Logistics & supply chain · Excel & MS Office',
+open:'Open to Operations, Data and Team Lead roles in Germany · English C1, German B1',
+o:`<h2 id="dlgh">Operations</h2><p>I am an Operations Manager (Betriebsleiter) at Malou Gastro GmbH in Berlin. I lead 30–40 staff across several businesses.</p>
+<h3>What I do every day</h3><ul><li>Plan shifts and check working hours</li><li>Run ordering, suppliers and the monthly inventory</li><li>Follow revenue, cost and stock to spot problems early</li><li>Bring new team members on board</li></ul>
+<h3>Where I come from</h3><p>Amazon logistics in Berlin, supervisor of a team of 25+ at the Park Inn hotel on Alexanderplatz, and earlier sales and police service in India. I hold two MBAs, one in Big Data Management.</p>
+<div class="go"><a class="main" href="${P}#experience">Full experience</a><a href="${P}#education">Certificates</a></div>`,
+a:`<h2 id="dlgh">AI &amp; Automation</h2><p>I learn new technology by building with it. Each project starts with a real work problem. The AI does the routine part, and a person decides.</p>
+<h3>1. AI Hiring Assistant (ready to try)</h3><div class="for"><b>What it is for:</b> one job ad can bring in hundreds of applications. This tool is built to save HR time on the first check.</div>
+<video muted loop playsinline autoplay controls poster="video/ai-preview-poster.jpg" aria-label="Silent preview of the AI Hiring Assistant with sample data"><source src="video/ai-preview-loop.mp4" type="video/mp4"></video>
+<ul><li>It compares up to 20 CVs at a time with the job</li><li>It gives each candidate a score, with reasons from the CV</li><li>It suggests questions for the interview</li></ul>
+<div class="go"><a class="main" href="ai-hiring-assistant/">Try the live demo</a><a href="${P}#ai-projects">Watch the video with sound</a></div><small>No login needed. The demo uses invented people and prepared sample results.</small>
+<h3>2. Shift Operations Analyst (in progress)</h3><div class="for"><b>What it is for:</b> when someone calls in sick, the shift lead needs cover fast. This “AI employee” is planned to read the message, check the shift plan and suggest who can step in. The manager approves.</div><small>I am building it for an AI hackathon. The demo will follow in January 2027.</small>`,
+d:`<h2 id="dlgh">Data &amp; Dashboards</h2><p>I use Power BI, SQL and Excel to show what is going on, so a team can act on it. I am also learning Python.</p>
+<h3>Example: Shift-Staffing Dashboard</h3><div class="for"><b>What it is for:</b> it shows which shifts have too few people, and when it happens.</div>
+<ul><li>1,092 shifts in 4 departments over 3 months</li><li>500 shifts had too few staff</li><li>Friday night was the weakest shift</li></ul>
+<div class="go"><a class="main" href="https://www.youtube.com/watch?v=vYlWw1bHjkc">Watch the video</a><a href="https://github.com/sulphikersayudheen/Power-BI/tree/main/Shift-Staffing-Dashboard">Project files</a></div><small>All numbers are realistic sample data, not data from an employer.</small>`},
+de:{title:'Sulphiker Sayudheen | Betriebsleiter, der KI-Assistenten baut',headline:'Betriebsleiter, der KI-Assistenten baut und nutzt, um den Arbeitsalltag zu erleichtern',connect:'Kontakt aufnehmen',b1:'Projekte und Zertifikate',b2:'Berufliches Profil',b3:'Datenprojekte einfach erklärt',vcap:'▶ Kurz vorgestellt in 1 Minute · mit englischen Untertiteln',back:'← Links anzeigen',what:'Was ich mache',close:'Schließen',
+oh:'Betriebsleitung',op:'Ich führe 30–40 Mitarbeitende in Berlin und halte den Betrieb am Laufen.',oa:'Was ich mache',
+ah:'KI & Automatisierung',ap:'Ich baue KI-Assistenten, die Routinearbeit übernehmen.',aa:'Ansehen und ausprobieren',
+dh:'Daten & Dashboards',dp:'Ich mache aus täglichen Zahlen klare Entscheidungen.',da:'Beispiel ansehen',
+ksh:'Stärken:',ks:'Teamführung · Prozessverbesserung · KPI-Tracking · Datenanalyse · Kommunikation · Logistik & Supply Chain · Excel & MS Office',
+open:'Offen für Stellen in Operations, Daten und Teamleitung in Deutschland · Englisch C1, Deutsch B1',
+o:`<h2 id="dlgh">Betriebsleitung</h2><p>Ich bin Betriebsleiter bei der Malou Gastro GmbH in Berlin und führe 30–40 Mitarbeitende in mehreren Betrieben.</p>
+<h3>Meine täglichen Aufgaben</h3><ul><li>Schichten planen und Arbeitszeiten prüfen</li><li>Bestellungen, Lieferanten und die monatliche Inventur steuern</li><li>Umsatz, Kosten und Bestand im Blick behalten, um Probleme früh zu erkennen</li><li>Neue Teammitglieder einarbeiten</li></ul>
+<h3>Mein Hintergrund</h3><p>Logistik bei Amazon in Berlin, Supervisor eines Teams von über 25 Personen im Hotel Park Inn am Alexanderplatz, davor Vertrieb und Polizeidienst in Indien. Ich habe zwei MBA-Abschlüsse, einen davon in Big Data Management.</p>
+<div class="go"><a class="main" href="${P}#experience">Berufserfahrung (Englisch)</a><a href="${P}#education">Zertifikate</a></div>`,
+a:`<h2 id="dlgh">KI &amp; Automatisierung</h2><p>Neue Technik lerne ich, indem ich damit etwas baue. Jedes Projekt beginnt mit einem echten Problem aus dem Arbeitsalltag. Die KI übernimmt die Routine, der Mensch entscheidet.</p>
+<h3>1. KI-Assistent für Bewerbungen (zum Ausprobieren)</h3><div class="for"><b>Wofür er da ist:</b> Auf eine Stellenanzeige können Hunderte Bewerbungen kommen. Das Tool soll HR bei der ersten Durchsicht Zeit sparen.</div>
+<video muted loop playsinline autoplay controls poster="video/ai-preview-poster.jpg" aria-label="Vorschau ohne Ton: KI-Assistent für Bewerbungen mit Beispieldaten"><source src="video/ai-preview-loop.mp4" type="video/mp4"></video>
+<ul><li>Vergleicht bis zu 20 Lebensläufe auf einmal mit der Stelle</li><li>Bewertet jede Person mit Punkten und Gründen aus dem Lebenslauf</li><li>Schlägt Fragen für das Vorstellungsgespräch vor</li></ul>
+<div class="go"><a class="main" href="ai-hiring-assistant/">Live-Demo testen (Englisch)</a><a href="${P}#ai-projects">Video mit Ton (Englisch)</a></div><small>Keine Anmeldung nötig. Die Demo zeigt erfundene Personen und vorbereitete Beispielergebnisse.</small>
+<h3>2. Shift Operations Analyst (in Arbeit)</h3><div class="for"><b>Wofür er da ist:</b> Wenn sich jemand krankmeldet, braucht die Schichtleitung schnell Ersatz. Dieser „KI-Mitarbeiter“ soll die Nachricht lesen, den Schichtplan prüfen und vorschlagen, wer einspringen kann. Die Leitung gibt frei.</div><small>Ich baue ihn für einen KI-Hackathon. Die Demo folgt im Januar 2027.</small>`,
+d:`<h2 id="dlgh">Daten &amp; Dashboards</h2><p>Mit Power BI, SQL und Excel mache ich sichtbar, was im Betrieb passiert, damit das Team handeln kann. Außerdem lerne ich Python.</p>
+<h3>Beispiel: Dashboard zur Schichtbesetzung</h3><div class="for"><b>Wofür es da ist:</b> Es zeigt, welche Schichten zu wenig Personal haben und wann das passiert.</div>
+<ul><li>1.092 Schichten in 4 Abteilungen über 3 Monate</li><li>500 Schichten waren unterbesetzt</li><li>Am schwächsten war die Nachtschicht am Freitag</li></ul>
+<div class="go"><a class="main" href="https://www.youtube.com/watch?v=vYlWw1bHjkc">Video ansehen (Englisch)</a><a href="https://github.com/sulphikersayudheen/Power-BI/tree/main/Shift-Staffing-Dashboard">Projektdateien</a></div><small>Alle Zahlen sind realistische Beispieldaten, keine Daten eines Arbeitgebers.</small>`}};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const dlg=$('#dlg'),body=$('#dlgb');let lang='en',current=null,chars=[];
+$$('.z').forEach(e=>{e.dataset.txt=e.textContent});
+
+/* split text into letters; screen readers get the normal text */
+const grad=[[.1,[255,255,255]],[.4,[199,210,254]],[.75,[125,211,252]],[1,[165,180,252]]];
+function mix(p){if(p<=.1)return'rgb(255,255,255)';for(let i=1;i<grad.length;i++)if(p<=grad[i][0]){const[a,x]=grad[i-1],[b,y]=grad[i],k=(p-a)/(b-a);return'rgb('+x.map((v,j)=>Math.round(v+(y[j]-v)*k))+')'}return'rgb(165,180,252)'}
+function split(el,text){
+  if(!mouse||calm){el.textContent=text;return}
+  el.textContent='';const sr=document.createElement('span');sr.className='sr';sr.textContent=text;
+  const vis=document.createElement('span');vis.ariaHidden='true';const isH1=el.tagName==='H1';let n=0;
+  text.split(/( )/).forEach(w=>{if(w===' '){vis.append(' ');n++;return}
+    // allow line breaks after hyphens
+    w.split(/(?<=-)/).forEach(part=>{const ws=document.createElement('span');ws.className='w';
+      for(const ch of part){const c=document.createElement('span');c.className='c';c.textContent=ch;if(isH1)c.style.color=mix(n/text.length);n++;ws.append(c)}vis.append(ws)})});
+  el.append(sr,vis)}
+function setLang(l,save){
+  lang=l;const t=T[l];document.documentElement.lang=l;document.title=t.title;
+  $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(e.classList.contains('z'))split(e,v);else e.textContent=v});
+  $$('.z:not([data-t])').forEach(e=>split(e,e.dataset.txt));
+  $$('[data-ta]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ta]));
+  $('#back').textContent=t.back;$('#dlgx').setAttribute('aria-label',t.close);
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  if(current)body.innerHTML=t[current];
+  if(save)try{localStorage.setItem('lang',l)}catch(_){}
+  chars=$$('.c')}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+/* first visit: follow the visitor's browser language; ?lang=de or ?lang=en always wins */
+let pick=new URLSearchParams(location.search).get('lang');
+if(!T[pick])try{pick=localStorage.getItem('lang')}catch(_){}
+if(!T[pick])pick=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en';
+setLang(pick,false);
+
+/* details */
+$$('.more').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.open;body.innerHTML=T[lang][current];if(calm)body.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});dlg.showModal();dlg.scrollTop=0}));
+$('#dlgx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{current=null;body.innerHTML=''});
+
+/* letter zoom: the letter under the cursor grows most, its neighbours a little */
+if(mouse&&!calm){let x=0,y=0,raf=0,hot=new Set();
+  const step=()=>{raf=0;const near=new Set();
+    if(!dlg.open)for(const el of new Set(document.elementsFromPoint(x,y).map(e=>e.closest&&e.closest('.z,.info li,.lbtn,.headline,.info p')).filter(Boolean))){
+      const list=el.classList.contains('z')?el.querySelectorAll('.c'):el.querySelectorAll('.z .c');
+      // measure the line under the cursor without the zoom itself
+      const line=[];
+      for(const c of list){const p=c.parentNode,r=p.getBoundingClientRect(),h=c.offsetHeight;if(Math.abs(r.top+r.height/2-y)>h*.62)continue;
+        const left=c.offsetParent===p?0:p.offsetLeft;line.push({c,h,w:c.offsetWidth,cx:r.left+c.offsetLeft-left+c.offsetWidth/2})}
+      if(!line.length||x<line[0].cx-30||x>line[line.length-1].cx+30)continue;
+      const h=line[0].h,R=Math.max(26,h*1.3);
+      for(const o of line){const d=Math.abs(o.cx-x),k=d<R?Math.cos(d/R*Math.PI/2):0;o.s=1+.5*k*k;o.x=o.w*(o.s-1)}
+      // neighbours slide away from the cursor, the push fades out along the line
+      const push=a=>{let sum=0;for(const o of a){o.d=sum+o.x/2;sum+=o.x}};
+      push(line.filter(o=>o.cx>=x));push(line.filter(o=>o.cx<x).reverse());
+      for(const o of line){const far=Math.max(0,Math.abs(o.cx-x)-R),t=o.d*Math.max(0,1-far/(R*4))*(o.cx<x?-1:1);
+        if(o.s<1.01&&Math.abs(t)<.3)continue;o.c.style.transform='translateX('+t.toFixed(1)+'px) scale('+o.s.toFixed(3)+')';near.add(o.c)}}
+    hot.forEach(c=>{if(!near.has(c))c.style.transform=''});hot=near};
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+  document.addEventListener('pointerleave',()=>{x=y=-999;if(!raf)raf=requestAnimationFrame(step)});
+}
+})();
+</script>
 </body></html>
