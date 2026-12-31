@@ -183,6 +183,14 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
 .lbtn .z,.info .z{position:relative}
 @media (max-width:980px){.lang{position:relative;width:max-content;margin:0 auto 20px}dialog{padding:26px 20px}dialog h2{font-size:22px}}
 @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.info li,.lang *{transition:none}.info li:hover{transform:none}}
+.sub a{color:inherit;text-decoration:none}.sub a:hover{color:#fff}
+.mailrow{display:inline-flex;align-items:center;margin-top:14px;border:1px solid rgba(125,211,252,.5);border-radius:999px;background:rgba(12,26,56,.7);box-shadow:0 10px 26px rgba(0,6,20,.4);transition:border-color .25s,box-shadow .25s}
+.mailrow:hover{border-color:#7dd3fc;box-shadow:0 10px 26px rgba(0,6,20,.4),0 0 26px rgba(56,189,248,.3)}
+.mail{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 20px;color:#eaf6ff;font-size:16px;font-weight:600;text-decoration:none;border-radius:999px}
+.mail svg{color:#7dd3fc;flex-shrink:0}
+.copy{min-height:44px;min-width:92px;padding:0 18px 0 14px;border:0;border-left:1px solid rgba(148,197,255,.25);background:none;color:#7dd3fc;font:600 14px Inter,"Segoe UI",system-ui,sans-serif;cursor:pointer;border-radius:0 999px 999px 0}
+.copy:hover{color:#fff}
+.copy{white-space:nowrap}@media (max-width:480px){.mail{font-size:15px;padding:0 10px 0 15px;gap:8px}.copy{min-width:88px;padding:0 13px 0 10px;font-size:13px}}
 </style></head><body>
 <div class="scene" aria-hidden="true">
   <div class="sky"></div><div class="grid-lines"></div>
@@ -198,7 +206,8 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
   <header class="head ease">
     <h1 class="z">Sulphiker Sayudheen</h1>
     <p class="headline z" data-t="headline">Operations Manager who builds and uses AI assistants to make daily work easier</p>
-    <p class="sub"><span class="z" data-t="connect">Connect with me</span></p>
+    <p class="sub"><a class="z" data-t="connect" href="mailto:sulphiker.s@gmail.com">Connect with me</a></p>
+    <div class="mailrow"><a class="mail" href="mailto:sulphiker.s@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span class="z">sulphiker.s@gmail.com</span></a><button type="button" class="copy" id="copy" data-t="copy" aria-live="polite">Copy</button></div>
   </header>
   <section class="row">
     <nav class="links">
@@ -321,7 +330,7 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
 (function(){
 const P='https://sulphikersayudheen.github.io/portfolio/';
 const T={
-en:{title:'Sulphiker Sayudheen | Operations Manager who builds AI assistants',headline:'Operations Manager who builds and uses AI assistants to make daily work easier',connect:'Connect with me',b1:'Projects and certificates',b2:'Professional profile',b3:'Data projects explained',vcap:'▶ Meet me in 1 minute · in German, with English subtitles',back:'← Show links',what:'What I do',close:'Close',
+en:{title:'Sulphiker Sayudheen | Operations Manager who builds AI assistants',headline:'Operations Manager who builds and uses AI assistants to make daily work easier',connect:'Connect with me',copy:'Copy',copied:'Copied ✓',b1:'Projects and certificates',b2:'Professional profile',b3:'Data projects explained',vcap:'▶ Meet me in 1 minute · in German, with English subtitles',back:'← Show links',what:'What I do',close:'Close',
 oh:'Operations',op:'I lead 30–40 staff in Berlin and keep daily work running.',oa:'What I do',
 ah:'AI & Automation',ap:'I build AI assistants that take over routine work.',aa:'See them and try one',
 dh:'Data & Dashboards',dp:'I turn daily numbers into clear decisions.',da:'See an example',
@@ -341,7 +350,7 @@ d:`<h2 id="dlgh">Data &amp; Dashboards</h2><p>I use Power BI, SQL and Excel to s
 <h3>Example: Shift-Staffing Dashboard</h3><div class="for"><b>What it is for:</b> it shows which shifts have too few people, and when it happens.</div>
 <ul><li>1,092 shifts in 4 departments over 3 months</li><li>500 shifts had too few staff</li><li>Friday night was the weakest shift</li></ul>
 <div class="go"><a class="main" href="https://www.youtube.com/watch?v=vYlWw1bHjkc">Watch the video</a><a href="https://github.com/sulphikersayudheen/Power-BI/tree/main/Shift-Staffing-Dashboard">Project files</a></div><small>All numbers are realistic sample data, not data from an employer.</small>`},
-de:{title:'Sulphiker Sayudheen | Betriebsleiter, der KI-Assistenten baut',headline:'Betriebsleiter, der KI-Assistenten baut und nutzt, um den Arbeitsalltag zu erleichtern',connect:'Kontakt aufnehmen',b1:'Projekte und Zertifikate',b2:'Berufliches Profil',b3:'Datenprojekte einfach erklärt',vcap:'▶ Kurz vorgestellt in 1 Minute · mit englischen Untertiteln',back:'← Links anzeigen',what:'Was ich mache',close:'Schließen',
+de:{title:'Sulphiker Sayudheen | Betriebsleiter, der KI-Assistenten baut',headline:'Betriebsleiter, der KI-Assistenten baut und nutzt, um den Arbeitsalltag zu erleichtern',connect:'Kontakt aufnehmen',copy:'Kopieren',copied:'Kopiert ✓',b1:'Projekte und Zertifikate',b2:'Berufliches Profil',b3:'Datenprojekte einfach erklärt',vcap:'▶ Kurz vorgestellt in 1 Minute · mit englischen Untertiteln',back:'← Links anzeigen',what:'Was ich mache',close:'Schließen',
 oh:'Betriebsleitung',op:'Ich führe 30–40 Mitarbeitende in Berlin und halte den Betrieb am Laufen.',oa:'Was ich mache',
 ah:'KI & Automatisierung',ap:'Ich baue KI-Assistenten, die Routinearbeit übernehmen.',aa:'Ansehen und ausprobieren',
 dh:'Daten & Dashboards',dp:'Ich mache aus täglichen Zahlen klare Entscheidungen.',da:'Beispiel ansehen',
@@ -394,6 +403,11 @@ let pick=new URLSearchParams(location.search).get('lang');
 if(!T[pick])try{pick=localStorage.getItem('lang')}catch(_){}
 if(!T[pick])pick=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en';
 setLang(pick,false);
+
+/* copy email, for visitors without a mail program */
+let ct;$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;let ok=true;
+  try{await navigator.clipboard.writeText('sulphiker.s@gmail.com')}catch(_){const i=document.createElement('textarea');i.value='sulphiker.s@gmail.com';document.body.append(i);i.select();ok=document.execCommand('copy');i.remove()}
+  if(ok){b.textContent=T[lang].copied;clearTimeout(ct);ct=setTimeout(()=>{b.textContent=T[lang].copy},2200)}});
 
 /* details */
 $$('.more').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.open;body.innerHTML=T[lang][current];if(calm)body.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});dlg.showModal();dlg.scrollTop=0}));
