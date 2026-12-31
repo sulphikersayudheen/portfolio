@@ -195,6 +195,16 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
 .status .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
 .status .langs{margin-left:5px;padding-left:16px;border-left:1px solid rgba(148,197,255,.35);color:#a9bad8}
 @media (max-width:700px){.status{display:block;font-size:15px;text-wrap:balance}.status .dot{display:inline-block;margin-right:10px;vertical-align:1px}.status .langs{display:block;margin:4px 0 0;padding:0;border:0}}
+/* smaller, quieter email box and language switch */
+.mailrow{margin-top:10px;border-color:rgba(148,197,255,.28);background:rgba(12,26,56,.5);box-shadow:none}
+.mailrow:hover{border-color:rgba(125,211,252,.7);box-shadow:none}
+.mail{min-height:32px;padding:0 10px 0 13px;gap:7px;font-size:13.5px;font-weight:500;color:#d5e3f8}.mail svg{width:14px;height:14px}
+.copy{min-height:32px;min-width:66px;padding:0 12px 0 9px;font-size:12px}
+.lang{padding:3px}
+.lang button{min-height:28px;padding:0 11px;font-size:12px;gap:4px}
+.lang [aria-pressed=true]{box-shadow:none}.lang [aria-pressed=true] .tick{width:10px}
+/* fingers need a bit more room than a mouse */
+@media (pointer:coarse){.mail,.copy{min-height:38px}.copy{min-width:74px}.lang button{min-height:34px;padding:0 13px;font-size:13px}}
 </style></head><body>
 <div class="scene" aria-hidden="true">
   <div class="sky"></div><div class="grid-lines"></div>
