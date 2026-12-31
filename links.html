@@ -214,6 +214,13 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
 .mailmenu a{display:block;padding:9px 10px;border-radius:9px;color:#eaf6ff;font-size:14.5px;font-weight:600;text-decoration:none}
 .mailmenu a:hover,.mailmenu a:focus-visible{background:rgba(125,211,252,.16)}
 @media (max-width:480px){.mail{padding:0 9px 0 13px;font-size:13px}.mail svg{display:none}.copy{min-width:66px;padding:0 8px}.send{min-width:58px;padding-right:13px}}
+.mailmenu{width:262px}.mailmenu p{margin-top:8px}
+.ml{display:flex;gap:4px;margin:0 6px 4px;padding:3px;border-radius:10px;background:rgba(4,12,30,.55)}
+.ml button{flex:1;min-height:34px;border:0;border-radius:8px;background:none;color:#a9bad8;font:600 13.5px Inter,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+.ml button:hover{color:#fff}.ml [aria-pressed=true]{background:#7dd3fc;color:#06142b}.ml [aria-pressed=true]:hover{color:#06142b}
+#m4{display:block;width:100%;padding:9px 10px;border:0;border-radius:9px;background:none;color:#eaf6ff;font:600 14.5px Inter,"Segoe UI",system-ui,sans-serif;text-align:left;cursor:pointer}
+#m4 small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:#a9bad8}
+#m4:hover,#m4:focus-visible{background:rgba(125,211,252,.16)}
 </style></head><body>
 <div class="scene" aria-hidden="true">
   <div class="sky"></div><div class="grid-lines"></div>
@@ -232,7 +239,7 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
     <p class="status"><span class="dot" aria-hidden="true"></span><span class="z" data-t="open">Open to Operations, Data and Team Lead roles in Germany</span><span class="langs z" data-t="lv">English C1 · German B1</span></p>
     <p class="sub"><a class="z" data-t="connect" data-mail href="mailto:sulphiker.s@gmail.com">Connect with me</a></p>
     <div class="mailbox"><div class="mailrow"><a class="mail" data-mail href="mailto:sulphiker.s@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span class="z">sulphiker.s@gmail.com</span></a><button type="button" class="copy" id="copy" data-t="copy" aria-live="polite">Copy</button><a class="copy send" data-mail data-t="email" href="mailto:sulphiker.s@gmail.com">Email</a></div>
-      <div class="mailmenu" id="mm" hidden><p data-t="mmh">Open a ready-made message in</p><a id="m1" data-t="mm1" href="mailto:sulphiker.s@gmail.com">My email program</a><a id="m2" href="#" target="_blank" rel="noopener">Gmail</a><a id="m3" href="#" target="_blank" rel="noopener">Outlook</a></div></div>
+      <div class="mailmenu" id="mm" hidden><p data-t="mml">Language of the message</p><div class="ml" role="group"><button type="button" data-ml="en" lang="en">English</button><button type="button" data-ml="de" lang="de">Deutsch</button></div><p data-t="mmh">Write with</p><a id="m1" data-t="mm1" href="mailto:sulphiker.s@gmail.com">My email program</a><a id="m2" href="#" target="_blank" rel="noopener">Gmail</a><a id="m3" href="#" target="_blank" rel="noopener">Outlook</a><button type="button" id="m4"><span data-t="mm4">Other (GMX, Web.de …)</span><small data-t="mm4s">Copies address and message</small></button></div></div>
   </header>
   <section class="row">
     <nav class="links">
@@ -354,7 +361,7 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
 (function(){
 const P='https://sulphikersayudheen.github.io/portfolio/';
 const T={
-en:{title:'Sulphiker Sayudheen | Operations Manager who builds AI assistants',headline:'Operations Manager who builds and uses AI assistants to make daily work easier',connect:'Connect with me',copy:'Copy',copied:'Copied ✓',email:'Email',mmh:'Open a ready-made message in',mm1:'My email program',
+en:{title:'Sulphiker Sayudheen | Operations Manager who builds AI assistants',headline:'Operations Manager who builds and uses AI assistants to make daily work easier',connect:'Connect with me',copy:'Copy',copied:'Copied ✓',email:'Email',mml:'Language of the message',mmh:'Write with',mm4:'Other (GMX, Web.de …)',mm4s:'Copies address and message',mm4ok:'Copied ✓ Now paste it into your email',mm1:'My email program',
 subj:'Getting in touch via your profile',msg:`Hello Sulphiker,
 
 my name is [your name] and I work at [company]. I came across your profile and would like to connect with you.
@@ -384,7 +391,7 @@ d:`<h2 id="dlgh">Data &amp; Dashboards</h2><p>I use Power BI, SQL and Excel to s
 <h3>Example: Shift-Staffing Dashboard</h3><div class="for"><b>What it is for:</b> it shows which shifts have too few people, and when it happens.</div>
 <ul><li>1,092 shifts in 4 departments over 3 months</li><li>500 shifts had too few staff</li><li>Friday night was the weakest shift</li></ul>
 <div class="go"><a class="main" href="https://www.youtube.com/watch?v=vYlWw1bHjkc">Watch the video</a><a href="https://github.com/sulphikersayudheen/Power-BI/tree/main/Shift-Staffing-Dashboard">Project files</a></div><small>All numbers are realistic sample data, not data from an employer.</small>`},
-de:{title:'Sulphiker Sayudheen | Betriebsleiter, der KI-Assistenten baut',headline:'Betriebsleiter, der KI-Assistenten baut und nutzt, um den Arbeitsalltag zu erleichtern',connect:'Kontakt aufnehmen',copy:'Kopieren',copied:'Kopiert ✓',email:'E-Mail',mmh:'Fertige Nachricht öffnen in',mm1:'Mein E-Mail-Programm',
+de:{title:'Sulphiker Sayudheen | Betriebsleiter, der KI-Assistenten baut',headline:'Betriebsleiter, der KI-Assistenten baut und nutzt, um den Arbeitsalltag zu erleichtern',connect:'Kontakt aufnehmen',copy:'Kopieren',copied:'Kopiert ✓',email:'E-Mail',mml:'Sprache der Nachricht',mmh:'Schreiben mit',mm4:'Andere (GMX, Web.de …)',mm4s:'Kopiert Adresse und Nachricht',mm4ok:'Kopiert ✓ Jetzt in Ihre E-Mail einfügen',mm1:'Mein E-Mail-Programm',
 subj:'Kontaktaufnahme über Ihr Profil',msg:`Guten Tag Herr Sayudheen,
 
 mein Name ist [Ihr Name] und ich arbeite bei [Unternehmen]. Ich bin auf Ihr Profil aufmerksam geworden und möchte gerne mit Ihnen in Kontakt treten.
@@ -431,6 +438,14 @@ function split(el,text){
     w.split(/(?<=-)/).forEach(part=>{const ws=document.createElement('span');ws.className='w';
       for(const ch of part){const c=document.createElement('span');c.className='c';c.textContent=ch;if(isH1)c.style.color=mix(n/text.length);n++;ws.append(c)}vis.append(ws)})});
   el.append(sr,vis)}
+// ready-made message to me, opened in the visitor's own mail; its language can differ from the page
+const to='sulphiker.s@gmail.com';let ml='en';
+function setMail(l){ml=l;const t=T[l],e=encodeURIComponent,su=e(t.subj),bo=e(t.msg.replace(/\n/g,'\r\n')),mt='mailto:'+to+'?subject='+su+'&body='+bo;
+  $$('[data-mail]').forEach(a=>a.href=mt);$('#m1').href=mt;
+  $('#m2').href='https://mail.google.com/mail/?view=cm&fs=1&to='+e(to)+'&su='+su+'&body='+bo;
+  $('#m3').href='https://outlook.office.com/mail/deeplink/compose?to='+e(to)+'&subject='+su+'&body='+bo;
+  $$('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ml===l))}
+async function copyText(x){try{await navigator.clipboard.writeText(x);return true}catch(_){const i=document.createElement('textarea');i.value=x;document.body.append(i);i.select();const ok=document.execCommand('copy');i.remove();return ok}}
 function setLang(l,save){
   lang=l;const t=T[l];document.documentElement.lang=l;document.title=t.title;
   $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(e.classList.contains('z'))split(e,v);else e.textContent=v});
@@ -439,11 +454,7 @@ function setLang(l,save){
   $('#back').textContent=t.back;$('#dlgx').setAttribute('aria-label',t.close);
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   if(current)body.innerHTML=t[current];
-  // ready-made message to me, opened in the visitor's own mail
-  const to='sulphiker.s@gmail.com',e=encodeURIComponent,su=e(t.subj),bo=e(t.msg.replace(/\n/g,'\r\n')),mt='mailto:'+to+'?subject='+su+'&body='+bo;
-  $$('[data-mail]').forEach(a=>a.href=mt);$('#m1').href=mt;
-  $('#m2').href='https://mail.google.com/mail/?view=cm&fs=1&to='+e(to)+'&su='+su+'&body='+bo;
-  $('#m3').href='https://outlook.office.com/mail/deeplink/compose?to='+e(to)+'&subject='+su+'&body='+bo;
+  setMail(l);
   if(save)try{localStorage.setItem('lang',l)}catch(_){}
   chars=$$('.c')}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
@@ -453,16 +464,16 @@ if(!T[pick])try{pick=localStorage.getItem('lang')}catch(_){}
 if(!T[pick])pick=(navigator.language||'en').toLowerCase().startsWith('de')?'de':'en';
 setLang(pick,false);
 
-/* on a computer the visitor picks where to write; on a phone the mail app opens directly */
+/* the visitor picks the language and where to write */
 const mm=$('#mm');
-if(mouse)$$('[data-mail]').forEach(a=>{a.setAttribute('aria-haspopup','true');a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();mm.hidden=!mm.hidden;if(!mm.hidden&&e.detail===0)$('#m1').focus()})});
+$$('[data-mail]').forEach(a=>{a.setAttribute('aria-haspopup','true');a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();mm.hidden=!mm.hidden;if(!mm.hidden&&e.detail===0)$('#m1').focus()})});
 document.addEventListener('click',e=>{if(!mm.hidden&&(!mm.contains(e.target)||e.target.closest('a')))mm.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden){mm.hidden=true;$('.send').focus()}});
 
 /* copy email, for visitors without a mail program */
-let ct;$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;let ok=true;
-  try{await navigator.clipboard.writeText('sulphiker.s@gmail.com')}catch(_){const i=document.createElement('textarea');i.value='sulphiker.s@gmail.com';document.body.append(i);i.select();ok=document.execCommand('copy');i.remove()}
-  if(ok){b.textContent=T[lang].copied;clearTimeout(ct);ct=setTimeout(()=>{b.textContent=T[lang].copy},2200)}});
+let ct,c4;$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;if(await copyText(to)){b.textContent=T[lang].copied;clearTimeout(ct);ct=setTimeout(()=>{b.textContent=T[lang].copy},2200)}});
+$$('[data-ml]').forEach(b=>b.addEventListener('click',()=>setMail(b.dataset.ml)));
+$('#m4').addEventListener('click',async()=>{const t=T[ml],n=$('#m4 small');if(await copyText((ml==='de'?'An: ':'To: ')+to+'\n'+(ml==='de'?'Betreff: ':'Subject: ')+t.subj+'\n\n'+t.msg)){n.textContent=T[lang].mm4ok;clearTimeout(c4);c4=setTimeout(()=>{n.textContent=T[lang].mm4s},4000)}});
 
 /* details */
 $$('.more').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.open;body.innerHTML=T[lang][current];if(calm)body.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});dlg.showModal();dlg.scrollTop=0}));
