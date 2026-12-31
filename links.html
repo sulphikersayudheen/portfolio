@@ -191,6 +191,10 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
 .copy{min-height:44px;min-width:92px;padding:0 18px 0 14px;border:0;border-left:1px solid rgba(148,197,255,.25);background:none;color:#7dd3fc;font:600 14px Inter,"Segoe UI",system-ui,sans-serif;cursor:pointer;border-radius:0 999px 999px 0}
 .copy:hover{color:#fff}
 .copy{white-space:nowrap}@media (max-width:480px){.mail{font-size:15px;padding:0 10px 0 15px;gap:8px}.copy{min-width:88px;padding:0 13px 0 10px;font-size:13px}}
+.status{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 11px;margin:0 0 20px;font-size:16px;line-height:1.45;color:#eaf2ff;font-weight:500}
+.status .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+.status .langs{margin-left:5px;padding-left:16px;border-left:1px solid rgba(148,197,255,.35);color:#a9bad8}
+@media (max-width:700px){.status{display:block;font-size:15px;text-wrap:balance}.status .dot{display:inline-block;margin-right:10px;vertical-align:1px}.status .langs{display:block;margin:4px 0 0;padding:0;border:0}}
 </style></head><body>
 <div class="scene" aria-hidden="true">
   <div class="sky"></div><div class="grid-lines"></div>
@@ -206,6 +210,7 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
   <header class="head ease">
     <h1 class="z">Sulphiker Sayudheen</h1>
     <p class="headline z" data-t="headline">Operations Manager who builds and uses AI assistants to make daily work easier</p>
+    <p class="status"><span class="dot" aria-hidden="true"></span><span class="z" data-t="open">Open to Operations, Data and Team Lead roles in Germany</span><span class="langs z" data-t="lv">English C1 · German B1</span></p>
     <p class="sub"><a class="z" data-t="connect" href="mailto:sulphiker.s@gmail.com">Connect with me</a></p>
     <div class="mailrow"><a class="mail" href="mailto:sulphiker.s@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span class="z">sulphiker.s@gmail.com</span></a><button type="button" class="copy" id="copy" data-t="copy" aria-live="polite">Copy</button></div>
   </header>
@@ -229,7 +234,6 @@ dialog small{display:block;margin-top:10px;font-size:14px;color:#a9bad8}
       <li><h2 class="z" data-t="dh">Data &amp; Dashboards</h2><span class="brief z" data-t="dp">I turn daily numbers into clear decisions.</span><button type="button" class="more" data-open="d" aria-haspopup="dialog"><span data-t="da">See an example</span> <span aria-hidden="true">&rarr;</span></button></li>
     </ul>
     <p><strong data-t="ksh">Key strengths:</strong> <span class="z" data-t="ks">Team leadership · Process improvement · KPI tracking · Data analysis · Stakeholder communication · Logistics &amp; supply chain · Excel &amp; MS Office</span></p>
-    <p class="z" data-t="open">Open to Operations, Data and Team Lead roles in Germany · English C1, German B1</p>
   </section>
 </main>
 <dialog id="dlg" aria-labelledby="dlgh"><button type="button" class="x" id="dlgx" aria-label="Close">&times;</button><div id="dlgb"></div></dialog>
@@ -335,7 +339,7 @@ oh:'Operations',op:'I lead 30–40 staff in Berlin and keep daily work running.'
 ah:'AI & Automation',ap:'I build AI assistants that take over routine work.',aa:'See them and try one',
 dh:'Data & Dashboards',dp:'I turn daily numbers into clear decisions.',da:'See an example',
 ksh:'Key strengths:',ks:'Team leadership · Process improvement · KPI tracking · Data analysis · Stakeholder communication · Logistics & supply chain · Excel & MS Office',
-open:'Open to Operations, Data and Team Lead roles in Germany · English C1, German B1',
+open:'Open to Operations, Data and Team Lead roles in Germany',lv:'English C1 · German B1',
 o:`<h2 id="dlgh">Operations</h2><p>I am an Operations Manager (Betriebsleiter) at Malou Gastro GmbH in Berlin. I lead 30–40 staff across several businesses.</p>
 <h3>What I do every day</h3><ul><li>Plan shifts and check working hours</li><li>Run ordering, suppliers and the monthly inventory</li><li>Follow revenue, cost and stock to spot problems early</li><li>Bring new team members on board</li></ul>
 <h3>Where I come from</h3><p>Amazon logistics in Berlin, supervisor of a team of 25+ at the Park Inn hotel on Alexanderplatz, and earlier sales and police service in India. I hold two MBAs, one in Big Data Management.</p>
@@ -355,7 +359,7 @@ oh:'Betriebsleitung',op:'Ich führe 30–40 Mitarbeitende in Berlin und halte de
 ah:'KI & Automatisierung',ap:'Ich baue KI-Assistenten, die Routinearbeit übernehmen.',aa:'Ansehen und ausprobieren',
 dh:'Daten & Dashboards',dp:'Ich mache aus täglichen Zahlen klare Entscheidungen.',da:'Beispiel ansehen',
 ksh:'Stärken:',ks:'Teamführung · Prozessverbesserung · KPI-Tracking · Datenanalyse · Kommunikation · Logistik & Supply Chain · Excel & MS Office',
-open:'Offen für Stellen in Operations, Daten und Teamleitung in Deutschland · Englisch C1, Deutsch B1',
+open:'Offen für Stellen in Operations, Daten und Teamleitung in Deutschland',lv:'Englisch C1 · Deutsch B1',
 o:`<h2 id="dlgh">Betriebsleitung</h2><p>Ich bin Betriebsleiter bei der Malou Gastro GmbH in Berlin und führe 30–40 Mitarbeitende in mehreren Betrieben.</p>
 <h3>Meine täglichen Aufgaben</h3><ul><li>Schichten planen und Arbeitszeiten prüfen</li><li>Bestellungen, Lieferanten und die monatliche Inventur steuern</li><li>Umsatz, Kosten und Bestand im Blick behalten, um Probleme früh zu erkennen</li><li>Neue Teammitglieder einarbeiten</li></ul>
 <h3>Mein Hintergrund</h3><p>Logistik bei Amazon in Berlin, Supervisor eines Teams von über 25 Personen im Hotel Park Inn am Alexanderplatz, davor Vertrieb und Polizeidienst in Indien. Ich habe zwei MBA-Abschlüsse, einen davon in Big Data Management.</p>
